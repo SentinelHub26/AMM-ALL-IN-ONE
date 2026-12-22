@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Authorization Registers</title>
+<title>Marketing Authorization Registers</title>
 <meta name="theme-color" content="#1d2433">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -71,7 +71,7 @@ async function enter(code){const k=Object.keys(SP).find(x=>code.startsWith(SP[x]
  $('#mine').onclick=()=>{show(k);put('pin1',code);doc(k).getElementById('pin2')?.focus()};
  $('#given').onclick=async()=>{show(k);doc(k).getElementById('pinKey')?.click();await until(()=>!doc(k).getElementById('pin2'));put('pin1',code);go()}}
 function ask(add){$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
- $('#scr').innerHTML=`<form id="cf"><h1>${add?"Ajouter un espace":"Market Authorization Registers"}</h1><p>${add?'Saisissez le code de l’autre laboratoire.':'Saisissez votre code d’accès : il ouvre le registre du laboratoire auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${inst()?'':'<button type="button" class="b" id="ins">Installer sur cet appareil</button>'}</form>`;
+ $('#scr').innerHTML=`<form id="cf"><h1>${add?"Ajouter un espace":"Marketing Authorization Registers"}</h1><p>${add?'Saisissez le code de l’autre laboratoire.':'Saisissez votre code d’accès : il ouvre le registre du laboratoire auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${inst()?'':'<button type="button" class="b" id="ins">Installer sur cet appareil</button>'}</form>`;
  $('#cf').onsubmit=e=>{e.preventDefault();enter($('#cd').value.trim())};if(add)$('#bk').onclick=()=>show(cur||st.sp[0]);if($('#ins'))$('#ins').onclick=install;$('#cd').focus()}
 function manage(){$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
  $('#scr').innerHTML=`<div><h1>Espaces de cet appareil</h1><p>Retirer un espace le masque ici. Ses données ne sont pas effacées.</p>${st.sp.map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${st.sp.length<2?'<button class="b p" id="ad">Ajouter un espace avec un code</button>':''}${inst()?'':'<button class="b" id="ins">Installer sur cet appareil</button>'}<p id="msg" role="status"></p><button class="b" id="bk">Retour</button></div>`;
@@ -84,7 +84,7 @@ $('#mg').onclick=manage;
 if(st.sp.length)show(st.sp.includes(st.last)?st.last:st.sp[0]);else ask();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v2').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v3').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
