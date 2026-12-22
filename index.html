@@ -18,8 +18,10 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;background
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 #bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:5px 10px 0}
-#who{flex:1 0 100%;display:flex;align-items:center;gap:8px;min-height:32px;font-size:15.5px;color:#d5dceb;overflow:hidden;white-space:nowrap}#who b{flex:none;border-radius:7px;padding:1px 9px;background:#56627b;color:#fff}#who.admin b{background:#ffd27a;color:#2a1c00}#who.ro b{background:#ff9a70;color:#2a0d00}#who.lock b{background:#3a465e}#who span{overflow:hidden;text-overflow:ellipsis}
-#sw{display:flex;gap:4px;flex:1}
+#ib{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;border:0;background:none;color:#ffd27a;font-weight:700;padding:0 2px 0 8px}#ib img,.b img{width:30px;height:30px;border-radius:8px;flex:none;box-shadow:0 0 0 1.5px #ffffff8c}.b:has(img){display:flex;align-items:center;justify-content:center;gap:10px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32px));background:#fff;color:#1d2433}dialog::backdrop{background:#0b0f18cc}dialog .hd{display:flex;gap:14px;align-items:center}dialog .hd img{width:72px;height:72px;border-radius:17px}dialog h2{margin:0;font-size:24px;line-height:1.1}dialog ol{padding-left:22px;margin:16px 0}dialog li{margin:8px 0}dialog .b{color:#1d2433}dialog .b.p{color:#2a1c00}
+#who{flex:1 1 calc(100% - 118px);display:flex;align-items:center;gap:8px;min-height:32px;font-size:15.5px;color:#d5dceb;overflow:hidden;white-space:nowrap}#who b{flex:none;border-radius:7px;padding:1px 9px;background:#56627b;color:#fff}#who.admin b{background:#ffd27a;color:#2a1c00}#who.ro b{background:#ff9a70;color:#2a0d00}#who.lock b{background:#3a465e}#who span{white-space:normal;line-height:1.15;padding:3px 0}
+#sw{display:flex;gap:4px;flex:1 1 calc(100% - 112px)}
 #sw button{flex:0 1 190px;min-height:44px;border:0;border-radius:9px;background:#2c364a;color:#d5dceb;font-weight:700}
 #sw .dkt.on{background:#8fd3ff;color:#0a2540}#sw .cosmos.on{background:#7fe3cf;color:#0b3b3c}
 #mg{min-height:44px;border:0;background:none;color:#d5dceb;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
@@ -46,7 +48,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 </head>
 <body>
-<header id="bar" hidden><div id="sw" role="group" aria-label="Laboratoire affiché"></div><button id="mg" type="button">Gérer</button><div id="who" role="status" aria-label="Statut d’accès"></div></header>
+<header id="bar" hidden><div id="sw" role="group" aria-label="Laboratoire affiché"></div><button id="mg" type="button">Gérer</button><div id="who" role="status" aria-label="Statut d’accès"></div><button id="ib" type="button" hidden><img src="icon-192.png" alt="">Installer</button></header>
+<dialog id="dl" aria-labelledby="dlT"></dialog>
 <main id="fr" hidden></main>
 <section id="home" hidden></section>
 <div id="scr"></div>
@@ -60,6 +63,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const F={};let cur='',prompt0=null,adm=false;
 if(st&&typeof st==='object'){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.admin)st.admin=x.admin}catch(e){}}
 const inst=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const done=()=>{try{return inst()||localStorage.getItem(KEY+'-inst')==='1'}catch(e){return inst()}};
+const INS='<button type="button" class="b" id="ins"><img src="icon-192.png" alt="">Installer sur cet appareil</button>';
 
 function bar(){const L=adm?Object.keys(SP):st.admin?[cur]:[...new Set([...Object.keys(SP).filter(k=>st.sp.includes(k)),cur])];
  $('#sw').innerHTML=(adm?`<button type="button" class="hm ${cur?'':'on'}" aria-pressed="${!cur}" data-k="">Accueil</button>`:'')+L.filter(Boolean).map(k=>`<button type="button" class="${k} ${k===cur?'on':''}" aria-pressed="${k===cur}" data-k="${k}">${SP[k].n}</button>`).join('');
@@ -131,10 +136,10 @@ function home(note){cur='';$('#scr').innerHTML='';$('#scr').hidden=$('#fr').hidd
   return `<article class="lab ${k}"><h2>${SP[k].n}</h2><div><div class="big ${r?'r':''}">${b}</div><p>${t}</p></div><dl><div><dt>Dossiers</dt><dd>${s.dos}</dd></div><div><dt>Produits</dt><dd>${s.prod}</dd></div><div><dt>Questions ouvertes</dt><dd>${s.q}</dd></div></dl>
   <p class="sy ${!s.on||s.sy.err?'r':''}">${!s.on?'Google Sheets non relié':s.sy.err?'Dernière synchronisation en échec':w?pl(w,'envoi')+' en attente':'Synchronisé avec Google Sheets'}</p>
   <div class="ac"><button class="o" data-o="${k}|">Ouvrir le registre ${SP[k].n}</button><button data-o="${k}|reponses">Réponses ABREMA</button><button data-o="${k}|calendrier">Calendrier</button><button data-o="${k}|acces">Accès des responsables</button><button data-o="${k}|donnees">Import et synchronisation</button></div></article>`}).join('')}</div>
- <div class="ft"><button id="h_c">Changer le code administrateur</button><button id="h_r">Supprimer cet accès</button>${inst()?'':'<button id="ins">Installer sur cet appareil</button>'}</div><p id="msg" role="status"></p></div>`;
+ <div class="ft"><button id="h_c">Changer le code administrateur</button><button id="h_r">Supprimer cet accès</button></div><p id="msg" role="status"></p></div>`;
  $('#nt').textContent=typeof note==='string'&&note||'DKT et COSMOS restent deux registres séparés.';
  for(const b of document.querySelectorAll('[data-o]'))b.onclick=()=>{const[k,h]=b.dataset.o.split('|');show(k);const w=F[k].contentWindow;if(w){if(w.location.hash==='#'+(h||'dashboard'))w.history.replaceState(null,'',w.location.pathname);w.location.hash=h||'dashboard'}};
- $('#h_c').onclick=setup;if($('#ins'))$('#ins').onclick=install;let sure=0;$('#h_r').onclick=()=>{if(!sure++){$('#h_r').textContent='Confirmer la suppression de cet accès';return}delete st.admin;save();adm=false;lock()}}
+ $('#h_c').onclick=setup;let sure=0;$('#h_r').onclick=()=>{if(!sure++){$('#h_r').textContent='Confirmer la suppression de cet accès';return}delete st.admin;save();adm=false;lock()}}
 addEventListener('storage',()=>{if(adm&&!$('#home').hidden){const y=$('#home').scrollTop,t=$('#nt')?.textContent;home(t);$('#home').scrollTop=y}});
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(adm&&hid&&Date.now()-hid>5*60*1000){adm=false;cur='';ask()}});
 async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return adminIn(code);$('#msg').textContent='Aucun accès administrateur sur cet appareil : créez-le d’abord.';return}const k=Object.keys(SP).find(x=>code.startsWith(SP[x].pre));
@@ -149,20 +154,28 @@ async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return admin
  $('#mine').onclick=()=>{show(k);put('pin1',code);doc(k).getElementById('pin2')?.focus()};
  $('#given').onclick=async()=>{show(k);doc(k).getElementById('pinKey')?.click();await until(()=>!doc(k).getElementById('pin2'));put('pin1',code);go()}}
 function ask(add){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#home').innerHTML='';$('#scr').hidden=false;
- $('#scr').innerHTML=`<form id="cf"><h1>${add?"Ajouter un espace":"Marketing Authorization Registers"}</h1><p>${add?'Saisissez le code de l’autre laboratoire.':'Saisissez votre code d’accès : il ouvre le registre du laboratoire auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${inst()?'':'<button type="button" class="b" id="ins">Installer sur cet appareil</button>'}${st.admin||add?'':'<button type="button" class="lk" id="mkA" style="margin-top:14px;width:100%">Créer un accès administrateur</button>'}</form>`;if($('#mkA'))$('#mkA').onclick=setup;
+ $('#scr').innerHTML=`<form id="cf"><h1>${add?"Ajouter un espace":"Marketing Authorization Registers"}</h1><p>${add?'Saisissez le code de l’autre laboratoire.':'Saisissez votre code d’accès : il ouvre le registre du laboratoire auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${done()?'':INS}${st.admin||add?'':'<button type="button" class="lk" id="mkA" style="margin-top:14px;width:100%">Créer un accès administrateur</button>'}</form>`;if($('#mkA'))$('#mkA').onclick=setup;
  $('#cf').onsubmit=e=>{e.preventDefault();enter($('#cd').value.trim())};if(add)$('#bk').onclick=()=>show(cur||st.sp[0]);if($('#ins'))$('#ins').onclick=install;$('#cd').focus()}
 function manage(){if(adm||st.admin)return lock();$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
- $('#scr').innerHTML=`<div><h1>Espaces de cet appareil</h1><p>Retirer un espace le masque ici. Ses données ne sont pas effacées.</p>${st.sp.map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${st.sp.length<2?'<button class="b p" id="ad">Ajouter un espace avec un code</button>':''}${inst()?'':'<button class="b" id="ins">Installer sur cet appareil</button>'}<p id="msg" role="status"></p><button class="b" id="mkA">Créer un accès administrateur</button><button class="b" id="bk">Retour</button></div>`;$('#mkA').onclick=setup;
+ $('#scr').innerHTML=`<div><h1>Espaces de cet appareil</h1><p>Retirer un espace le masque ici. Ses données ne sont pas effacées.</p>${st.sp.map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${st.sp.length<2?'<button class="b p" id="ad">Ajouter un espace avec un code</button>':''}${done()?'':INS}<p id="msg" role="status"></p><button class="b" id="mkA">Créer un accès administrateur</button><button class="b" id="bk">Retour</button></div>`;$('#mkA').onclick=setup;
  for(const b of document.querySelectorAll('[data-rm]'))b.onclick=()=>{const k=b.dataset.rm;st.sp=st.sp.filter(x=>x!==k);F[k]?.remove();delete F[k];if(cur===k)cur=st.sp[0]||'';st.last=cur;save();cur?manage():ask()};
  if($('#ad'))$('#ad').onclick=()=>ask(true);if($('#ins'))$('#ins').onclick=install;$('#bk').onclick=()=>show(cur||st.sp[0])}
-async function install(){if(prompt0){prompt0.prompt();try{await prompt0.userChoice}catch(e){}prompt0=null;return}
- $('#msg').textContent=/iphone|ipad/i.test(navigator.userAgent)?'Dans Safari : Partager, puis « Sur l’écran d’accueil ».':'Dans Chrome : menu ⋮, puis « Installer l’application ».'}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e});
+/* Icône d'installation : visible tant que l'application n'est pas installée sur cet appareil */
+function install(){const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),d=$('#dl');
+ const L=prompt0?null:ios?['Ouvrez cette page dans <b>Safari</b>.','Touchez <b>Partager</b> (le carré avec une flèche vers le haut).','Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.']:/android/i.test(ua)?['Ouvrez cette page dans <b>Chrome</b>.','Touchez le menu <b>⋮</b>, en haut à droite.','Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.']:['Ouvrez cette page dans <b>Chrome</b> ou <b>Edge</b>.','Cliquez sur l’icône d’installation, à droite de la barre d’adresse.','Sinon, ouvrez le menu du navigateur et choisissez <b>Installer</b>.'];
+ d.innerHTML=`<div class="hd"><img src="icon-192.png" alt="Icône de l’application"><div><h2 id="dlT">Installer l’application</h2>Marketing Authorization Registers</div></div>${L?`<ol>${L.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p>Cette icône s’ajoutera à votre écran d’accueil. L’application s’ouvrira en plein écran, même sans connexion.</p>'}${prompt0?'<button class="b p" id="d_i">Installer</button>':'<button class="b" id="d_o">Elle est déjà installée</button>'}<button class="b ${prompt0?'':'p'}" id="d_c">Fermer</button>`;
+ $('#d_c').onclick=()=>d.close();if($('#d_o'))$('#d_o').onclick=()=>{mark(true);d.close()};
+ if($('#d_i'))$('#d_i').onclick=async()=>{const p=prompt0;prompt0=null;d.close();p.prompt();try{if((await p.userChoice).outcome==='accepted')mark(true)}catch(e){}};d.showModal()}
+function mark(v){try{v?localStorage.setItem(KEY+'-inst','1'):localStorage.removeItem(KEY+'-inst')}catch(e){}ico()}
+function ico(){const h=done();$('#ib').hidden=h;const b=$('#ins');if(b)b.hidden=h}
+$('#ib').onclick=install;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;mark(false)});
+addEventListener('appinstalled',()=>{prompt0=null;mark(true)});
 $('#mg').onclick=manage;
-const boot=()=>{if(!st.admin&&st.sp.length)show(st.sp.includes(st.last)?st.last:st.sp[0]);else ask()};boot();
+ico();const boot=()=>{if(!st.admin&&st.sp.length)show(st.sp.includes(st.last)?st.last:st.sp[0]);else ask()};boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v5').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v6').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
