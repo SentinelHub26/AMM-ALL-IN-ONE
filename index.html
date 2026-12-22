@@ -50,6 +50,7 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 .lab.cosmos{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) 30%,transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--d) 88%,#fff),var(--d) 60%)}
 .labs{gap:20px}
 .lab .lo{position:absolute;top:16px;right:16px;width:108px;height:auto;filter:drop-shadow(0 8px 12px #0007)}.lab:has(.lo)>div:nth-of-type(-n+2){padding-right:116px}
+.rlo{display:block;width:140px;height:auto;margin:0 0 18px;filter:drop-shadow(0 8px 12px #0007)}
 </style>
 </head>
 <body>
@@ -66,7 +67,11 @@ const KEY='amm-all-in-one',$=s=>document.querySelector(s);
 let st={sp:[],last:''};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.sp))st={sp:x.sp.filter(k=>SP[k]),last:x.last||''}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const F={};let cur='',prompt0=null,adm=false;
-if(st&&typeof st==='object'){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.admin)st.admin=x.admin}catch(e){}}
+if(st&&typeof st==='object'){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.admin)st.admin=x.admin;if(x&&SP[x.rep])st.rep=x.rep}catch(e){}}
+/* Lien propre à un représentant (?r=dkt ou ?r=uni) : la connexion ne montre que lui. Sans effet sur un appareil administrateur. */
+{const q={dkt:'dkt',uni:'cosmos',tous:''}[new URLSearchParams(location.search).get('r')];if(q!=null&&!st.admin){st.rep=q;if(q&&st.sp.includes(q))st.last=q;save()}if(st.admin)st.rep='';
+ if(st.rep)$('link[rel=manifest]').href='manifest-'+(st.rep==='dkt'?'dkt':'uni')+'.json'}
+const LOGO={dkt:['logo-dkt.png','DKT International Burundi',257],cosmos:['logo-uni.png','UNI PHARMA',249]};
 const inst=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const done=()=>{try{return inst()||localStorage.getItem(KEY+'-inst')==='1'}catch(e){return inst()}};
 const INS='<button type="button" class="b" id="ins"><img src="icon-192.png" alt="">Installer sur cet appareil</button>';
@@ -148,7 +153,7 @@ function home(note){cur='';$('#scr').innerHTML='';$('#scr').hidden=$('#fr').hidd
  $('#h_c').onclick=setup;let sure=0;$('#h_r').onclick=()=>{if(!sure++){$('#h_r').textContent='Confirmer la suppression de cet accès';return}delete st.admin;save();adm=false;lock()}}
 addEventListener('storage',()=>{if(adm&&!$('#home').hidden){const y=$('#home').scrollTop,t=$('#nt')?.textContent;home(t);$('#home').scrollTop=y}});
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(adm&&hid&&Date.now()-hid>5*60*1000){adm=false;cur='';ask()}});
-async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return adminIn(code);$('#msg').textContent='Aucun accès administrateur sur cet appareil : créez-le d’abord.';return}const k=Object.keys(SP).find(x=>SP[x].pre.test(code));
+async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return adminIn(code);if(st.rep){st.rep='';save();ask()}$('#msg').textContent='Aucun accès administrateur sur cet appareil : créez-le d’abord.';return}const k=Object.keys(SP).find(x=>SP[x].pre.test(code)&&(!st.rep||x===st.rep||st.sp.includes(x)));
  if(!k){$('#msg').textContent='Code non reconnu. Vérifiez les majuscules et le début du code.';return}
  show(k);const p=await until(()=>doc(k)?.getElementById('pin1'));if(!p)return;F[k].seen=true;
  const put=(id,v)=>{const e=doc(k).getElementById(id);if(e)e.value=v},go=()=>doc(k).getElementById('pinF').requestSubmit();
@@ -159,11 +164,11 @@ async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return admin
  $('#bk').onclick=()=>{F[k].remove();delete F[k];cur='';st.sp.length?show(st.last||st.sp[0]):ask()};
  $('#mine').onclick=()=>{show(k);put('pin1',code);doc(k).getElementById('pin2')?.focus()};
  $('#given').onclick=async()=>{show(k);doc(k).getElementById('pinKey')?.click();await until(()=>!doc(k).getElementById('pin2'));put('pin1',code);go()}}
-function ask(add){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#home').innerHTML='';$('#scr').hidden=false;
- $('#scr').innerHTML=`<form id="cf"><h1>${add?"Ajouter un espace":"Marketing Authorization Registers"}</h1><p>${add?'Saisissez le code de l’autre registre.':'Saisissez votre code d’accès : il ouvre le registre auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required><label class="shw"><input type="checkbox" class="sh"> Afficher le code</label><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${done()?'':INS}${st.admin||add?'':'<button type="button" class="lk" id="mkA" style="margin-top:14px;width:100%">Créer un accès administrateur</button>'}</form>`;if($('#mkA'))$('#mkA').onclick=setup;
+function ask(add){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#home').innerHTML='';$('#scr').hidden=false;const rp=!add&&!st.admin&&LOGO[st.rep];
+ $('#scr').innerHTML=`<form id="cf">${rp?`<img class="rlo" src="${rp[0]}" alt="Logo ${rp[1]}" width="300" height="${rp[2]}">`:''}<h1>${add?"Ajouter un espace":rp?'Registre AMM '+SP[st.rep].n:"Marketing Authorization Registers"}</h1><p>${add?'Saisissez le code de l’autre registre.':rp?'Saisissez votre code d’accès. Il commence par '+SP[st.rep].ex+'.':'Saisissez votre code d’accès : il ouvre le registre auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required><label class="shw"><input type="checkbox" class="sh"> Afficher le code</label><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${done()?'':INS}${st.admin||add||rp?'':'<button type="button" class="lk" id="mkA" style="margin-top:14px;width:100%">Créer un accès administrateur</button>'}</form>`;if($('#mkA'))$('#mkA').onclick=setup;
  $('#cf').onsubmit=e=>{e.preventDefault();enter($('#cd').value.trim())};if(add)$('#bk').onclick=()=>show(cur||st.sp[0]);if($('#ins'))$('#ins').onclick=install;$('#cd').focus()}
 function manage(){if(adm||st.admin)return lock();$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
- $('#scr').innerHTML=`<div><h1>Espaces de cet appareil</h1><p>Retirer un espace le masque ici. Ses données ne sont pas effacées.</p>${st.sp.map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${st.sp.length<2?'<button class="b p" id="ad">Ajouter un espace avec un code</button>':''}${done()?'':INS}<p id="msg" role="status"></p><button class="b" id="mkA">Créer un accès administrateur</button><button class="b" id="bk">Retour</button></div>`;$('#mkA').onclick=setup;
+ $('#scr').innerHTML=`<div><h1>Espaces de cet appareil</h1><p>Retirer un espace le masque ici. Ses données ne sont pas effacées.</p>${st.sp.map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${st.sp.length<2&&!st.rep?'<button class="b p" id="ad">Ajouter un espace avec un code</button>':''}${done()?'':INS}<p id="msg" role="status"></p>${st.rep?'':'<button class="b" id="mkA">Créer un accès administrateur</button>'}<button class="b" id="bk">Retour</button></div>`;if($('#mkA'))$('#mkA').onclick=setup;
  for(const b of document.querySelectorAll('[data-rm]'))b.onclick=()=>{const k=b.dataset.rm;st.sp=st.sp.filter(x=>x!==k);F[k]?.remove();delete F[k];if(cur===k)cur=st.sp[0]||'';st.last=cur;save();cur?manage():ask()};
  if($('#ad'))$('#ad').onclick=()=>ask(true);if($('#ins'))$('#ins').onclick=install;$('#bk').onclick=()=>show(cur||st.sp[0])}
 /* Icône d'installation : visible tant que l'application n'est pas installée sur cet appareil */
@@ -182,7 +187,7 @@ $('#mg').onclick=manage;
 ico();const boot=()=>{if(!st.admin&&st.sp.length)show(st.sp.includes(st.last)?st.last:st.sp[0]);else ask()};boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v12').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./logo-uni.png','./logo-dkt.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v13').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./logo-uni.png','./logo-dkt.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
