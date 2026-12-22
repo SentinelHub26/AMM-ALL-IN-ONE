@@ -1,7 +1,7 @@
 {
  "id": "/AMM-ALL-IN-ONE/",
- "name": "AMM ALL IN ONE – Registres réglementaires",
- "short_name": "AMM ALL IN ONE",
+ "name": "Market Authorization Registers",
+ "short_name": "MA Registers",
  "description": "Registres AMM de deux laboratoires, dans deux espaces séparés",
  "start_url": "./index.html",
  "scope": "./",
