@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMM ALL IN ONE</title>
+<meta name="theme-color" content="#1d2433">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AMM ALL IN ONE">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;background:#1d2433;color:#fff;font:17px/1.45 "Times New Roman",Tinos,Times,serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#bar{display:flex;align-items:center;gap:6px;padding:5px 10px}
+#sw{display:flex;gap:4px;flex:1}
+#sw button{flex:0 1 190px;min-height:44px;border:0;border-radius:9px;background:#2c364a;color:#d5dceb;font-weight:700}
+#sw .dkt.on{background:#8fd3ff;color:#0a2540}#sw .cosmos.on{background:#7fe3cf;color:#0b3b3c}
+#mg{min-height:44px;border:0;background:none;color:#d5dceb;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+#fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#scr{grid-row:1/-1;grid-column:1;z-index:5;background:#1d2433;overflow:auto;display:grid;place-items:center;padding:24px}
+#scr form,#scr>div{width:100%;max-width:380px}
+#scr h1{font-size:36px;line-height:1.1;margin:0 0 10px}#scr p{margin:0 0 18px;color:#c6cede}
+#scr label{display:block;margin-bottom:6px}
+#scr input{width:100%;min-height:54px;border:1px solid #56627b;border-radius:10px;background:#2c364a;padding:0 14px;font-size:20px;color:#fff}
+.b{width:100%;min-height:52px;border-radius:10px;border:1px solid #56627b;background:none;margin-top:12px;font-weight:700;padding:8px 14px}
+.b.p{background:#ffd27a;color:#2a1c00;border-color:#ffd27a}
+#msg{min-height:24px;margin:10px 0 0!important;color:#ffd27a!important}
+.sp{display:flex;align-items:center;gap:10px;border-top:1px solid #3a465e;padding:10px 0}.sp b{flex:1}.sp button{min-height:44px;border:1px solid #56627b;border-radius:9px;background:none;padding:0 12px}
+</style>
+</head>
+<body>
+<header id="bar" hidden><div id="sw" role="group" aria-label="Laboratoire affiché"></div><button id="mg" type="button">Gérer</button></header>
+<main id="fr" hidden></main>
+<div id="scr"></div>
+<script>
+{
+/* Deux espaces étanches : chaque application garde ses données, son code, sa synchronisation et ses mises à jour. */
+const SP={dkt:{n:'DKT',pre:'DKT',url:'../AMM-Registre/'},cosmos:{n:'COSMOS',pre:'COSMOS',url:'../AMM-COSMOS/'}};
+const KEY='amm-all-in-one',$=s=>document.querySelector(s);
+let st={sp:[],last:''};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.sp))st={sp:x.sp.filter(k=>SP[k]),last:x.last||''}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const F={};let cur='',prompt0=null;
+const inst=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+
+function bar(){$('#sw').innerHTML=st.sp.length>1||(cur&&!st.sp.includes(cur))?[...new Set([...Object.keys(SP).filter(k=>st.sp.includes(k)),cur])].filter(Boolean).map(k=>`<button type="button" class="${k} ${k===cur?'on':''}" aria-pressed="${k===cur}" data-k="${k}">${SP[k].n}</button>`).join(''):`<button type="button" class="${cur} on" aria-pressed="true">${cur?SP[cur].n:''}</button>`;
+ for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>show(b.dataset.k)}
+function show(k){cur=k;$('#scr').hidden=true;$('#bar').hidden=$('#fr').hidden=false;
+ if(!F[k]){const f=document.createElement('iframe');f.title='Registre AMM '+SP[k].n;f.allow='camera; clipboard-write; clipboard-read';f.src=SP[k].url;
+  f.addEventListener('load',()=>{try{const s=f.contentDocument.createElement('style');s.textContent='#instBtn,#pinInst,#reinst,.card:has(#instCard){display:none!important}';f.contentDocument.head.append(s)}catch(e){}});
+  $('#fr').append(f);F[k]=f}
+ for(const x in F)F[x].hidden=x!==k;if(st.sp.includes(k)){st.last=k;save()}bar()}
+const doc=k=>{try{return F[k]?.contentDocument}catch(e){return null}};
+/* Un espace n'est retenu sur l'appareil qu'une fois son code accepté par l'application elle-même. */
+setInterval(()=>{for(const k in F){const d=doc(k);if(d&&!st.sp.includes(k)&&F[k].seen&&!d.getElementById('pinOv')){st.sp.push(k);st.last=k;save();bar()}else if(d?.getElementById('pinOv'))F[k].seen=true}},500);
+async function until(fn){for(let i=0;i<80;i++){const v=fn();if(v)return v;await new Promise(r=>setTimeout(r,150))}return null}
+async function enter(code){const k=Object.keys(SP).find(x=>code.startsWith(SP[x].pre));
+ if(!k){$('#msg').textContent='Code non reconnu. Vérifiez les majuscules et le début du code.';return}
+ show(k);const p=await until(()=>doc(k)?.getElementById('pin1'));if(!p)return;F[k].seen=true;
+ const put=(id,v)=>{const e=doc(k).getElementById(id);if(e)e.value=v},go=()=>doc(k).getElementById('pinF').requestSubmit();
+ if(!doc(k).getElementById('pin2')){put('pin1',code);go();return}
+ // premier usage de cet espace sur l'appareil : code reçu ou code à créer
+ $('#scr').hidden=false;$('#bar').hidden=$('#fr').hidden=true;
+ $('#scr').innerHTML=`<div><h1>Première ouverture sur cet appareil</h1><p>D’où vient ce code ?</p><button class="b p" id="mine">Je choisis ce code pour cet appareil</button><button class="b" id="given">L’administrateur me l’a remis</button><button class="b" id="bk">Retour</button></div>`;
+ $('#bk').onclick=()=>{F[k].remove();delete F[k];cur='';st.sp.length?show(st.last||st.sp[0]):ask()};
+ $('#mine').onclick=()=>{show(k);put('pin1',code);doc(k).getElementById('pin2')?.focus()};
+ $('#given').onclick=async()=>{show(k);doc(k).getElementById('pinKey')?.click();await until(()=>!doc(k).getElementById('pin2'));put('pin1',code);go()}}
+function ask(add){$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
+ $('#scr').innerHTML=`<form id="cf"><h1>${add?"Ajouter un espace":"AMM ALL IN ONE"}</h1><p>${add?'Saisissez le code de l’autre laboratoire.':'Saisissez votre code d’accès : il ouvre le registre du laboratoire auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${inst()?'':'<button type="button" class="b" id="ins">Installer sur cet appareil</button>'}</form>`;
+ $('#cf').onsubmit=e=>{e.preventDefault();enter($('#cd').value.trim())};if(add)$('#bk').onclick=()=>show(cur||st.sp[0]);if($('#ins'))$('#ins').onclick=install;$('#cd').focus()}
+function manage(){$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
+ $('#scr').innerHTML=`<div><h1>Espaces de cet appareil</h1><p>Retirer un espace le masque ici. Ses données ne sont pas effacées.</p>${st.sp.map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${st.sp.length<2?'<button class="b p" id="ad">Ajouter un espace avec un code</button>':''}${inst()?'':'<button class="b" id="ins">Installer sur cet appareil</button>'}<p id="msg" role="status"></p><button class="b" id="bk">Retour</button></div>`;
+ for(const b of document.querySelectorAll('[data-rm]'))b.onclick=()=>{const k=b.dataset.rm;st.sp=st.sp.filter(x=>x!==k);F[k]?.remove();delete F[k];if(cur===k)cur=st.sp[0]||'';st.last=cur;save();cur?manage():ask()};
+ if($('#ad'))$('#ad').onclick=()=>ask(true);if($('#ins'))$('#ins').onclick=install;$('#bk').onclick=()=>show(cur||st.sp[0])}
+async function install(){if(prompt0){prompt0.prompt();try{await prompt0.userChoice}catch(e){}prompt0=null;return}
+ $('#msg').textContent=/iphone|ipad/i.test(navigator.userAgent)?'Dans Safari : Partager, puis « Sur l’écran d’accueil ».':'Dans Chrome : menu ⋮, puis « Installer l’application ».'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e});
+$('#mg').onclick=manage;
+if(st.sp.length)show(st.sp.includes(st.last)?st.last:st.sp[0]);else ask();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v1').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png'])).catch(()=>{}),9000)}
+}
+</script>
+</body>
+</html>
