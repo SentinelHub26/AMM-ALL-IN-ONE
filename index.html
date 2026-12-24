@@ -13,9 +13,11 @@
 <meta name="apple-mobile-web-app-title" content="AMM Pilot">
 <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* Times New Roman : police de l'appareil, sinon Tinos (mêmes proportions) fournie avec l'application ; Android la remplacerait par une autre */
+@font-face{font-family:TNW;font-weight:400;font-display:swap;src:local("Times New Roman"),local("TimesNewRomanPSMT"),url(tinos-400.woff2) format("woff2")}@font-face{font-family:TNW;font-weight:700;font-display:swap;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),url(tinos-700.woff2) format("woff2")}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;background:#1d2433;color:#fff;font:17px/1.45 "Times New Roman",Tinos,Times,serif}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;background:#1d2433;color:#fff;font:17px/1.45 TNW,"Times New Roman",Tinos,Times,serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 #bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:5px 10px 0}
@@ -50,6 +52,11 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 .lab.cosmos{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) 30%,transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--d) 88%,#fff),var(--d) 60%)}
 .labs{gap:20px}
 .lab .lo{position:absolute;top:16px;right:16px;width:108px;height:auto;filter:drop-shadow(0 8px 12px #0007)}.lab:has(.lo)>div:nth-of-type(-n+2){padding-right:116px}
+/* Téléphone : boutons et langue sur la 1re ligne ; statut et nom sur toute la largeur en dessous */
+@media (max-width:700px){#bar{display:grid;grid-template-columns:minmax(0,1fr) auto 46px;grid-template-areas:"sw sw lg" "who mg mg" "ib ib ib";gap:6px 8px;padding:6px 10px 7px}
+#sw{grid-area:sw}#sw button{padding:0 clamp(6px,3vw,18px)}#bar .lgb{grid-area:lg;min-height:44px!important;margin:0!important}#mg{grid-area:mg;padding:0 2px 0 6px}#ib{grid-area:ib;justify-self:start;padding:0}
+#who{grid-area:who;flex-direction:column;align-items:flex-start;gap:2px;overflow:visible}#who span{padding:0;line-height:1.25;overflow-wrap:anywhere}}
+@media (max-width:345px){#sw button{font-size:15px;padding:0 6px}}
 .rlo{display:block;width:140px;height:auto;margin:0 0 18px;filter:drop-shadow(0 8px 12px #0007)}
 </style>
 </head>
@@ -194,7 +201,7 @@ $('#mg').onclick=manage;
 ico();const boot=()=>st.admin||AD?ask():debut();AD&&!st.admin?setup():boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v23').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v24').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
