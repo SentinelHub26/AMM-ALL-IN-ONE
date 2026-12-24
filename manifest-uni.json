@@ -1,7 +1,7 @@
 {
  "id": "/AMM-ALL-IN-ONE/",
- "name": "Marketing Authorization Registers",
- "short_name": "MA Registers",
+ "name": "AMM Pilot",
+ "short_name": "AMM Pilot",
  "description": "Registre AMM UNI PHARMA",
  "start_url": "./index.html?r=uni",
  "scope": "./",

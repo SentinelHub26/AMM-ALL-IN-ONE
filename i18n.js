@@ -1578,7 +1578,8 @@ Après avoir vérifié le paiement sur votre compte, prolongez l’abonnement ju
 Activer l’abonnement et le paiement ? L’équipe verra le rappel sur le tableau de bord à l’approche de l’échéance.|Enable subscription and payment? The team will see the reminder on the dashboard as the due date approaches.
 Désactiver l’abonnement et le paiement ? Le rappel disparaît pour tous les utilisateurs.|Disable subscription and payment? The reminder disappears for all users.
 Confirmez-vous avoir reçu {a}, référence {b} ?|Do you confirm receipt of {a}, reference {b}?
-Période|Period`;
+Période|Period
+Gestion des autorisations de mise sur le marché|Marketing Authorization Management`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');
