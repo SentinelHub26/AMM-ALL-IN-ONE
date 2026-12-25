@@ -1,5 +1,5 @@
 // Service worker : fonctionnement hors ligne de l'application AMM VET
-const CACHE='amm-vet-v2';
+const CACHE='amm-vet-v3';
 const FILES=['./','./index.html','./manifest.json','./i18n.js','./tinos-400.woff2','./tinos-700.woff2','./xlsx.full.min.js','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./qrcode.js','./jsQR.js','./logo-vet.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('amm-vet-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

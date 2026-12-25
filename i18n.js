@@ -1,7 +1,138 @@
 /* Langue de l'interface : français (d'origine) ou anglais. Les données enregistrées restent telles qu'elles ont été saisies ;
    seul l'affichage est traduit. Ce fichier est identique dans les trois applications (même réglage partagé). */
 (()=>{
-const KEY='amm-lang',RAW=`Tableau de bord|Dashboard
+const KEY='amm-lang',RAW=`Centre de notifications|Notification centre
+Centre de notifications, # alertes non lues|Notification centre, # unread alerts
+Centre de notifications, # alerte non lue|Notification centre, # unread alert
+# alertes non lues|# unread alerts
+# alerte non lue|# unread alert
+# alertes non lues, dont # critiques|# unread alerts, including # critical
+# alertes non lues, dont # critique|# unread alerts, including # critical
+# alerte non lue, dont # critique|# unread alert, including # critical
+Critique|Critical
+Critiques|Critical
+Importante|Important
+Importantes|Important
+Normale|Normal
+Normales|Normal
+# non lue|# unread
+# non lues|# unread
+tout est lu|all read
+Non lue|Unread
+Non lues|Unread
+En cours|In progress
+Historique|History
+Résolue|Resolved
+Filtrer les notifications|Filter notifications
+Rechercher une notification|Search notifications
+Produit, nature, référence|Product, type, reference
+Tout marquer comme lu|Mark all as read
+Marquer comme lue|Mark as read
+Marquer comme lues|Mark as read
+Marquer # alertes comme lues ?|Mark # alerts as read?
+Marquer # alerte comme lue ?|Mark # alert as read?
+Alertes calculées sur cet appareil.|Alerts calculated on this device.
+Alertes calculées sur cet appareil. Pour les partager entre les appareils, ajoutez le fichier « Alertes » dans Apps Script.|Alerts calculated on this device. To share them between devices, add the “Alertes” file in Apps Script.
+Connexion interrompue : les dernières alertes reçues restent affichées.|Connection lost: the latest alerts received are still shown.
+Mise à jour automatique toutes les # secondes, sur tous vos appareils.|Updated automatically every # seconds, on all your devices.
+# élément|# item
+# éléments|# items
+échéance le #, dans # jours|due # (in # days)
+échéance le #, dans # jour|due # (in # day)
+échéance le #, # jours de retard|due # (# days overdue)
+échéance le #, # jour de retard|due # (# day overdue)
+échéance le #, aujourd'hui|due # (today)
+échéance le #, réglée|due # (settled)
+Reçue le # à #|Received on # at #
+Relancée le # à #|Raised again on # at #
+Résolue le # à #|Resolved on # at #
+# à #|# at #
+Concerne :|Concerns:
+Ouvrir|Open
+Voir|View
+Afficher la suite (#)|Show more (#)
+Aucune alerte non lue.|No unread alerts.
+Aucune notification pour ce filtre.|No notifications for this filter.
+Liste détaillée des échéances|Detailed list of deadlines
+Journal technique|Technical log
+Journal technique des alertes|Technical log of alerts
+Envoyer une alerte de test|Send a test alert
+Alerte de test envoyée|Test alert sent
+Alerte de test demandée par l'administrateur|Test alert requested by the administrator
+Envoi impossible : {a}|Could not send: {a}
+# alerte critique|# critical alert
+# alertes critiques|# critical alerts
+À traiter sans attendre. Un rappel s'affichera tant qu'elles ne sont pas lues.|Needs action now. A reminder will appear until these alerts are read.
+# autre dans le centre de notifications.|# more in the notification centre.
+# autres dans le centre de notifications.|# more in the notification centre.
+Voir toutes les alertes|View all alerts
+Me le rappeler plus tard|Remind me later
+# nouvelles alertes importantes|# new important alerts
+Alerte importante|Important alert
+Dossier incomplet|Incomplete dossier
+Document à renouveler|Document to renew
+Mandat à renouveler|Mandate to renew
+Dossier validé, non transmis|Dossier validated, not submitted
+Réponse attendue par l'autorité|Response expected by the authority
+Paiement en attente|Payment pending
+Dossier sans mise à jour|Dossier without update
+Expiration d'AMM|MA expiry
+Renouvellement à préparer|Renewal to prepare
+Variation en attente|Variation pending
+Engagement à échéance|Commitment due
+Échantillons à surveiller|Samples to monitor
+Action prévue|Planned action
+Certificat BPF à renouveler|GMP certificate to renew
+AMM du pays d'origine à renouveler|MA in the country of origin to renew
+Échéance à renseigner|Deadline to enter
+Nouvelle question de l'autorité|New question from the authority
+Nouvel échange avec l'autorité|New correspondence with the authority
+Décision de l'autorité|Decision of the authority
+Changement de statut du dossier|Dossier status change
+Avancement des questions|Progress of questions
+Alerte de test|Test alert
+Nouveau dossier|New dossier
+Échantillons périmés, en retard ou proches de la péremption|Samples expired, overdue or close to expiry
+Actions prévues à échéance|Planned actions due
+Certificats BPF expirés ou proches de l'expiration|GMP certificates expired or close to expiry
+AMM du pays d'origine expirées ou proches de l'expiration|Country-of-origin MAs expired or close to expiry
+Suivis sans échéance renseignée|Items with no deadline entered
+date de réception du dossier initial à renseigner|date of receipt of the initial dossier to be entered
+fin du mandat|end of mandate
+prochaine action|next action
+échantillons demandés, non reçus|samples requested, not received
+Alertes en cours|Active alerts
+Transmises à tous les comptes concernés|Delivered to all accounts concerned
+Lues par tous|Read by everyone
+Échecs enregistrés|Failures recorded
+Retour aux notifications|Back to notifications
+Actualiser|Refresh
+Suivi par alerte|Tracking by alert
+Une alerte est transmise quand l'appareil du compte l'a reçue. Un compte qui n'a pas encore ouvert l'application reste « en attente ».|An alert is delivered when the account's device has received it. An account that has not opened the application yet stays “pending”.
+Générée|Generated
+Transmise|Delivered
+Affichée|Displayed
+Lue|Read
+Réactivée|Reactivated
+Priorité relevée|Priority raised
+Complétée|Extended
+Échec de transmission|Delivery failure
+Échec de génération|Generation failure
+Événements|Events
+Événement|Event
+Type d'événement|Event type
+Tous les événements|All events
+Date et heure|Date and time
+Alerte|Alert
+Utilisateur|User
+Appareil|Device
+Priorité|Priority
+Aucune alerte en cours.|No active alerts.
+Aucun événement.|No events.
+# autre dans l'export Excel.|# more in the Excel export.
+# autres dans l'export Excel.|# more in the Excel export.
+Journal inaccessible : {a}|Log unavailable: {a}
+Tableau de bord|Dashboard
 Tableau|Dashboard
 de bord|
 Produits|Products
@@ -93,7 +224,6 @@ L'application sera verrouillée et votre code d'accès vous sera demandé pour r
 Utilisateur non nommé|Unnamed user
 Utilisateur de cet appareil (non synchronisé)|User of this device (not synchronised)
 Utilisateur de cet appareil|User of this device
-Utilisateur|User
 Administrateur|Administrator
 Consultation|Read-only
 consultation|read-only
@@ -121,8 +251,6 @@ Annuler|Cancel
 Fermer|Close
 Retour|Back
 Créer|Create
-Voir|View
-Ouvrir|Open
 Ajouter|Add
 Modifier|Edit
 Supprimer|Delete
@@ -130,7 +258,6 @@ Dupliquer|Duplicate
 Mettre à jour|Update
 Renseigner|Fill in
 Saisir|Enter
-Actualiser|Refresh
 Choisir…|Choose…
 Rechercher…|Search…
 Total|Total
@@ -697,7 +824,6 @@ Ordre de saisie|Order of data entry
 ① Paramètres (devise, taux, seuils, listes, catalogue CTD, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist CTD », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, CTD catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the CTD checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 Règles à ne jamais confondre|Rules never to confuse
 Réception documentaire ≠ conformité documentaire · Validation interne ≠ acceptation réglementaire · Dépôt ≠ recevabilité ≠ approbation. Les délais des paramètres sont internes et non officiels tant que la réglementation applicable (ABREMA) n'a pas été vérifiée.|Document receipt ≠ document compliance · Internal validation ≠ regulatory acceptance · Submission ≠ admissibility ≠ approval. The deadlines in the settings are internal and not official until the applicable regulations (ABREMA) have been verified.
-Historique|History
 Ne supprimez pas un échange, un paiement ou une décision : ajoutez une nouvelle ligne (ex. remboursement = montant payé négatif, nature « Remboursement »). Chaque création, modification et suppression est tracée dans le Journal avec le nom d'utilisateur défini dans les paramètres.|Do not delete an exchange, payment or decision: add a new row (e.g. refund = negative amount paid, type "Refund"). Every creation, change and deletion is recorded in the Log with the user name defined in the settings.
 Les lignes partageant le même dossier et la même référence de facture forment une facture : le statut (payé, partiel, en retard) se calcule sur l'ensemble. Les montants sont consolidés dans la devise de référence avec les taux des paramètres.|Rows sharing the same dossier and invoice reference form one invoice: the status (paid, partial, overdue) is calculated on the whole. Amounts are consolidated in the reference currency using the rates in the settings.
 « Import / export » permet d'exporter tout le registre en Excel et de réimporter le classeur d'origine (mêmes noms de feuilles, données à partir de la ligne #).|"Import / export" lets you export the whole register to Excel and re-import the original workbook (same sheet names, data from row #).
@@ -834,7 +960,6 @@ Sans échéance|No expiry
 Expire bientôt|Expiring soon
 Statut de traitement|Processing status
 Clos|Closed
-En cours|In progress
 Ouvert|Open
 Type d'interaction|Interaction type
 Date de transmission|Date sent
@@ -872,7 +997,6 @@ Action|Action
 Modification|Change
 Création|Creation
 Suppression|Deletion
-Date et heure|Date and time
 Feuille|Sheet
 Enregistrement concerné|Record concerned
 Relie ce téléphone au Google Sheets « AMM DKT – Base de synchronisation » : chaque saisie y est envoyée, et les données des autres téléphones sont récupérées à l'ouverture.|Links this phone to the "AMM DKT – Base de synchronisation" Google Sheets: every entry is sent there, and data from other phones is retrieved when the application opens.
@@ -1661,7 +1785,7 @@ P.sort((a,b)=>b[3]-a[3]);
 const cache=new Map(),RN=new RegExp(N,'g');
 /* renvoie la traduction, ou null si le texte n'est pas connu */
 function known(s,d){if(DD.has(s))return DD.get(s);if(D.has(s))return D.get(s);
- if(DD.size){const m=/^((?:DOS|QRY|INT)-\d+ [–·] )(.+)$/.exec(s);if(m&&DD.has(m[2]))return m[1]+DD.get(m[2])}
+ if(DD.size){const m=/^(.{2,60}? [–·] )(.+)$/.exec(s);if(m&&DD.has(m[2]))return m[1]+DD.get(m[2])}
  const nums=[],k=s.replace(RN,m=>{nums.push(m);return '#'});if(nums.length&&D.has(k)){let i=0;return D.get(k).replace(/#/g,()=>nums[i++]??'')}
  let m;
  if(m=/^([⚠◀▸+·:,–-]\s*)(.+)$/.exec(s)){const t=known(m[2],d+1);if(t!=null)return m[1]+t}
