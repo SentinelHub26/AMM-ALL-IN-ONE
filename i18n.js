@@ -161,6 +161,22 @@ Les # événements les plus récents sont imprimés. L'export Excel les contient
 À fournir|To provide
 Parcours du dossier|Dossier workflow
 Dénomination commune internationale|International non-proprietary name
+Synthèse en PDF|Summary as PDF
+Synthèses en PDF|Summaries as PDF
+Synthèse du produit|Product summary
+Synthèses des produits|Product summaries
+Aucune échéance|No deadline
+Jours de retard|Days overdue
+Étapes terminées|Steps completed
+Documents conformes|Compliant documents
+Situation du dossier|Dossier status
+Référence du dossier|Dossier reference
+Étape en cours|Current step
+Dépôt|Submission
+Expiration de l'AMM|MA expiry
+Date limite|Due date
+Autres questions ouvertes, à lire dans le dossier complet : #|Other open questions, listed in the full dossier: #
+Dernier échange avec l'autorité|Latest exchange with the authority
 Tableau de bord|Dashboard
 Tableau|Dashboard
 de bord|

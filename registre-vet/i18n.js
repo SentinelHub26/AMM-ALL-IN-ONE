@@ -1777,6 +1777,22 @@ Les # événements les plus récents sont imprimés. L'export Excel les contient
 À fournir|To provide
 Parcours du dossier|Dossier workflow
 Dénomination commune internationale|International non-proprietary name
+Synthèse en PDF|Summary as PDF
+Synthèses en PDF|Summaries as PDF
+Synthèse du produit|Product summary
+Synthèses des produits|Product summaries
+Aucune échéance|No deadline
+Jours de retard|Days overdue
+Étapes terminées|Steps completed
+Documents conformes|Compliant documents
+Situation du dossier|Dossier status
+Référence du dossier|Dossier reference
+Étape en cours|Current step
+Dépôt|Submission
+Expiration de l'AMM|MA expiry
+Date limite|Due date
+Autres questions ouvertes, à lire dans le dossier complet : #|Other open questions, listed in the full dossier: #
+Dernier échange avec l'autorité|Latest exchange with the authority
 ① Paramètres (devise, taux, seuils, listes, catalogue CTD, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist documentaire », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, document catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the document checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 Générer la checklist documentaire (# documents)|Generate the document checklist (# documents)
 Créer la checklist documentaire (# documents, statut « Non reçu ») pour # dossier(s) qui n'en ont pas ? Vous cocherez ensuite les documents reçus et conformes dans chaque dossier.|Create the document checklist (# documents, status "Not received") for # dossier(s) without one? You will then tick the documents received and compliant in each dossier.
