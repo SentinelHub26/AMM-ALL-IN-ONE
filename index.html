@@ -26,7 +26,7 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 #who{flex:1 1 calc(100% - 172px);display:flex;align-items:center;gap:8px;min-height:32px;font-size:15.5px;color:#d5dceb;overflow:hidden;white-space:nowrap}#who b{flex:none;border-radius:7px;padding:1px 9px;background:#56627b;color:#fff}#who.admin b{background:#ffd27a;color:#2a1c00}#who.ro b{background:#ff9a70;color:#2a0d00}#who.lock b{background:#3a465e}#who span{white-space:normal;line-height:1.15;padding:3px 0}
 #sw{display:flex;gap:4px;flex:1 1 calc(100% - 112px)}
 #sw button{flex:0 1 auto;padding:0 clamp(8px,2.4vw,26px);white-space:nowrap;min-height:44px;border:0;border-radius:9px;background:#2c364a;color:#d5dceb;font-weight:700}
-#sw .dkt.on{background:#8fd3ff;color:#0a2540}#sw .cosmos.on{background:#7fe3cf;color:#0b3b3c}
+#sw .dkt.on{background:#8fd3ff;color:#0a2540}#sw .cosmos.on{background:#7fe3cf;color:#0b3b3c}#sw .vet.on{background:#e7b8f0;color:#3b1f3f}
 #mg{min-height:44px;border:0;background:none;color:#d5dceb;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
 #fr{position:relative}#fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 #scr{grid-row:1/-1;grid-column:1;z-index:5;background:#1d2433;overflow:auto;display:grid;place-items:center;padding:24px}
@@ -41,7 +41,7 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 #home{overflow:auto;padding:22px 16px 40px}#home>div{max-width:1100px;margin:0 auto}
 #home h1{font-size:32px;line-height:1.1;margin:0 0 4px}#home>div>p{margin:0 0 18px;color:#c6cede}
 .labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
-.lab{border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;background:#0a2540;--c:#8fd3ff;--d:#0a2540}.lab.cosmos{background:#0b3b3c;--c:#7fe3cf;--d:#0b3b3c}
+.lab{border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;background:#0a2540;--c:#8fd3ff;--d:#0a2540}.lab.cosmos{background:#0b3b3c;--c:#7fe3cf;--d:#0b3b3c}.lab.vet{--c:#e7b8f0;--d:#3b1f3f}
 .lab h2{margin:0;font-size:24px;color:var(--c)}.lab .rp{margin:4px 0 0;font-size:16px;line-height:1.25;color:#d3deea}.lab .big{font-size:76px;line-height:.85;font-weight:700}.lab .big.r{color:#ff9a70}.lab .big+p{margin:8px 0 0;font-size:19px;line-height:1.25}
 .lab dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;border-top:1px solid #ffffff2e;padding-top:12px}.lab dt{font-size:15px;line-height:1.2;color:#d3deea}.lab dd{margin:0;font-size:26px;font-weight:700}.lab dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .lab .sy{margin:0;font-size:15.5px;color:#d3deea}.lab .sy.r{color:#ffb596}
@@ -57,6 +57,7 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 #sw{grid-area:sw}#sw button{padding:0 clamp(6px,3vw,18px)}#bar .lgb{grid-area:lg;min-height:44px!important;margin:0!important}#mg{grid-area:mg;padding:0 2px 0 6px}#ib{grid-area:ib;justify-self:start;padding:0}
 #who{grid-area:who;flex-direction:column;align-items:flex-start;gap:2px;overflow:visible}#who span{padding:0;line-height:1.25;overflow-wrap:anywhere}}
 @media (max-width:345px){#sw button{font-size:15px;padding:0 6px}}
+@media (max-width:430px){#sw:has(button:nth-child(4)) button{font-size:14.5px;padding:0 clamp(4px,1.7vw,9px)}}
 .rlo{display:block;width:140px;height:auto;margin:0 0 18px;filter:drop-shadow(0 8px 12px #0007)}
 </style>
 </head>
@@ -69,28 +70,29 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 <script src="i18n.js"></script>
 <script>
 {
-/* Deux espaces étanches : chaque application garde ses données, son code, sa synchronisation et ses mises à jour. */
-const SP={dkt:{n:'DKT',pre:/^DKT/,ex:'DKT',url:'../AMM-Registre/',data:'amm-dkt-registre-v1',sync:'amm-registre-sync',pin:'amm-registre-pin'},cosmos:{n:'UNI PHARMA',pre:/^(UNI|COSMOS)/,ex:'UNI',url:'../AMM-COSMOS/',data:'amm-cosmos-registre-v1',sync:'amm-cosmos-sync',pin:'amm-cosmos-pin'}};
+/* Espaces étanches : chaque application garde ses données, son code, sa synchronisation et ses mises à jour. */
+const SP={dkt:{n:'DKT',pre:/^DKT/,ex:'DKT',url:'../AMM-Registre/',data:'amm-dkt-registre-v1',sync:'amm-registre-sync',pin:'amm-registre-pin'},cosmos:{n:'UNI PHARMA',pre:/^(UNI|COSMOS)/,ex:'UNI',url:'../AMM-COSMOS/',data:'amm-cosmos-registre-v1',sync:'amm-cosmos-sync',pin:'amm-cosmos-pin'},vet:{n:'VET',pre:/^VET/,ex:'VET',url:'registre-vet/',data:'amm-vet-registre-v1',sync:'amm-vet-sync',pin:'amm-vet-pin',au:'ABREVPA'}};
+const AU=k=>SP[k].au||'ABREMA',et=L=>L.length>1?L.slice(0,-1).join(', ')+' et '+L[L.length-1]:L.join('');
 const KEY='amm-all-in-one',$=s=>document.querySelector(s);
 let st={sp:[],last:''};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.sp))st={sp:x.sp.filter(k=>SP[k]),last:x.last||''}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const F={};let cur='',prompt0=null,adm=false;
-if(st&&typeof st==='object'){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.admin)st.admin=x.admin}catch(e){}}
+if(st&&typeof st==='object'){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.admin){st.admin=x.admin;if(Array.isArray(x.lies))st.lies=x.lies}}catch(e){}}
 /* Lien propre à un représentant (?r=dkt ou ?r=uni) : ce lien commande toujours, quel que soit le registre déjà ouvert sur l'appareil. */
-let RP={dkt:'dkt',uni:'cosmos'}[new URLSearchParams(location.search).get('r')]||'';
+let RP={dkt:'dkt',uni:'cosmos',vet:'vet'}[new URLSearchParams(location.search).get('r')]||'';
 /* Lien de l'administrateur (?r=admin) : ne rouvre jamais un registre tout seul. Il demande le code ADMIN, ou propose de créer l'accès s'il n'existe pas encore ici. Il ne donne aucun droit par lui-même. */
 const AD=new URLSearchParams(location.search).get('r')==='admin';
-/* La bascule entre les deux registres est réservée à la session ouverte avec le code administrateur (adm).
+/* La bascule entre les registres est réservée à la session ouverte avec le code administrateur (adm).
    Toute autre session ne montre que le registre ouvert, même si l'autre a déjà servi sur cet appareil. */
 const deux=()=>!!st.admin;
-if(RP&&!deux())$('link[rel=manifest]').href='manifest-'+(RP==='dkt'?'dkt':'uni')+'.json';
+if(RP&&!deux())$('link[rel=manifest]').href='manifest-'+(RP==='cosmos'?'uni':RP)+'.json';
 const debut=()=>{if(RP)return st.sp.includes(RP)?show(RP):ask();const L=st.sp;L.length?show(L.includes(st.last)?st.last:L[0]):ask()};
-const LOGO={dkt:['logo-dkt.png','DKT International Burundi',257],cosmos:['logo-uni.png','UNI PHARMA',249]};
+const LOGO={dkt:['logo-dkt.png','DKT International Burundi',257],cosmos:['logo-uni.png','UNI PHARMA',249],vet:['logo-vet.png','EMPIRE MEDICAL SUPPLIES LTD',249]};
 const inst=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const done=()=>{try{return inst()||localStorage.getItem(KEY+'-inst')==='1'}catch(e){return inst()}};
 const INS='<button type="button" class="b" id="ins"><img src="icon-192.png" alt="">Installer sur cet appareil</button>';
 
-function bar(){const L=adm?Object.keys(SP):[cur];
+function bar(){const L=adm?LIES():[cur];
  $('#sw').innerHTML=(adm?`<button type="button" class="hm ${cur?'':'on'}" aria-pressed="${!cur}" data-k="">Accueil</button>`:'')+L.filter(Boolean).map(k=>`<button type="button" class="${k} ${k===cur?'on':''}" aria-pressed="${k===cur}" data-k="${k}">${SP[k].n}</button>`).join('');
  $('#mg').textContent=adm||st.admin?'Verrouiller':'Gérer';
  for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>b.dataset.k?show(b.dataset.k):home();setTimeout(who)}
@@ -103,8 +105,8 @@ const doc=k=>{try{return F[k]?.contentDocument}catch(e){return null}};
 /* Un espace n'est retenu sur l'appareil qu'une fois son code accepté par l'application elle-même. */
 setInterval(()=>{for(const k in F){const d=doc(k),p=d?.getElementById('pinOv');if(p)F[k].t='';else if(d&&!F[k].t&&d.getElementById('tabs')?.children.length){const n=new Date();F[k].t=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}if(d&&!st.sp.includes(k)&&F[k].seen&&!d.getElementById('pinOv')){st.sp.push(k);st.last=k;save();bar()}else if(p)F[k].seen=true}who()},400);
 async function until(fn){for(let i=0;i<80;i++){const v=fn();if(v)return v;await new Promise(r=>setTimeout(r,150))}return null}
-/* ---------- Accès administrateur : un seul code pour les deux espaces ----------
-   Les codes des deux laboratoires sont chiffrés (AES-GCM) avec une clé dérivée du code administrateur ; rien n'est gardé en clair. */
+/* ---------- Accès administrateur : un seul code pour tous les espaces ----------
+   Les codes des registres sont chiffrés (AES-GCM) avec une clé dérivée du code administrateur ; rien n'est gardé en clair. */
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),u8=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function kdf(code,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(code,o){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));return{s:b64(salt),i:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await kdf(code,salt),new TextEncoder().encode(JSON.stringify(o))))}}
@@ -122,10 +124,10 @@ async function unlock(k,code,fresh,mode){if(fresh&&F[k]){F[k].remove();delete F[
  if(!st.sp.includes(k)){st.sp.push(k);save()}return ''}
 const lock=()=>{adm=false;cur='';for(const k in F){F[k].remove();delete F[k]}ask()};
 async function adminIn(code){const m=$('#msg');m.textContent='Ouverture…';let o;try{o=await unseal(code,st.admin)}catch(e){m.textContent='Code administrateur incorrect.';return}
- m.textContent='Ouverture des deux registres…';const ks=Object.keys(SP),er=await Promise.all(ks.map(k=>unlock(k,o[k])));adm=true;home(ks.map((k,i)=>er[i]?SP[k].n+' : '+er[i]:'').filter(Boolean).join(' '))}
+ m.textContent='Ouverture des registres…';const ks=Object.keys(SP).filter(k=>o[k]);st.lies=ks;save();const er=await Promise.all(ks.map(k=>unlock(k,o[k])));adm=true;home(ks.map((k,i)=>er[i]?SP[k].n+' : '+er[i]:'').filter(Boolean).join(' '))}
 function setup(){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#home').innerHTML='';$('#scr').hidden=false;
- $('#scr').innerHTML=`<form id="af"><h1>Accès administrateur</h1><p>Un seul code ouvrira ensuite DKT et UNI PHARMA, avec une page d’accueil pour les gérer.</p>
- ${Object.keys(SP).map(k=>`<label for="a_${k}">Votre code ${SP[k].n} (code de cet appareil ou clé administrateur)</label><input id="a_${k}" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required>`).join('')}
+ $('#scr').innerHTML=`<form id="af"><h1>Accès administrateur</h1><p>Un seul code ouvrira ensuite tous les registres, avec une page d’accueil pour les gérer.</p>
+ ${Object.keys(SP).map(k=>`<label for="a_${k}">Votre code ${SP[k].n} (code de cet appareil ou clé administrateur)${SP[k].au?', facultatif':''}</label><input id="a_${k}" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" ${SP[k].au?'':'required'}>`).join('')}
  <label for="a_n">Nouveau code administrateur, commençant par ADMIN</label><input id="a_n" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required>
  <label for="a_c">Confirmer ce code</label><input id="a_c" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><label class="shw"><input type="checkbox" class="sh"> Afficher les codes</label>
  <p id="msg" role="status"></p><div id="mk"></div><button class="b p" id="a_ok">Créer l’accès</button><button type="button" class="b" id="bk">Retour</button></form>`;
@@ -134,10 +136,19 @@ function setup(){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#hom
   if(!n.startsWith('ADMIN')||n.length<9||/\s/.test(n)){m.textContent='Le code doit commencer par ADMIN (en majuscules) et compter au moins 9 caractères, sans espace.';return}
   if(n!==$('#a_c').value.trim()){m.textContent='Les deux codes administrateur ne correspondent pas.';return}
   $('#a_ok').disabled=true;
-  for(const k in SP){o[k]=$('#a_'+k).value.trim();m.textContent='Vérification du code '+SP[k].n+'…';const r=await unlock(k,o[k],true,create[k]);
+  for(const k in SP){o[k]=$('#a_'+k).value.trim();if(!o[k]){delete o[k];continue}m.textContent='Vérification du code '+SP[k].n+'…';const r=await unlock(k,o[k],true,create[k]);
    if(r!==''){m.textContent=SP[k].n+' : '+r;$('#a_ok').disabled=false;
     if(r.n&&SP[k].pre.test(o[k])&&o[k].length>=9){$('#mk').innerHTML=`<p class="nt">Si ${SP[k].n} n’a encore jamais été ouvert sur cet appareil, vous pouvez y enregistrer ce code.</p><button type="button" class="b">Enregistrer ce code pour ${SP[k].n}</button>`;$('#mk button').onclick=()=>{create[k]='new';$('#af').requestSubmit()}}return}}
-  m.textContent='Enregistrement…';st.admin=await seal(n,o);save();adm=true;home('Accès administrateur créé. Notez bien votre code : il ne peut pas être récupéré.')};$('#a_dkt').focus()}
+  m.textContent='Enregistrement…';st.admin=await seal(n,o);st.lies=Object.keys(o);save();adm=true;home('Accès administrateur créé. Notez bien votre code : il ne peut pas être récupéré.')};$('#a_dkt').focus()}
+/* Relie un registre de plus à l'accès administrateur déjà créé : la clé rejoint les autres, chiffrée avec le code ADMIN */
+function relier(k){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#home').innerHTML='';$('#scr').hidden=false;let mode='';
+ $('#scr').innerHTML=`<form id="af"><h1>Relier le registre ${SP[k].n}</h1><p>Votre code ADMIN ouvrira aussi ce registre.</p><label for="l_k">Clé administrateur ${SP[k].n}</label><input id="l_k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required><label for="l_a">Votre code ADMIN actuel</label><input id="l_a" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><label class="shw"><input type="checkbox" class="sh"> Afficher les codes</label><p id="msg" role="status"></p><button class="b p" id="a_ok">Relier</button><button type="button" class="b" id="bk">Retour</button></form>`;
+ $('#bk').onclick=()=>home();$('#l_k').focus();
+ $('#af').onsubmit=async e=>{e.preventDefault();const m=$('#msg'),a=$('#l_a').value.trim(),c=$('#l_k').value.trim();$('#a_ok').disabled=true;m.textContent='Vérification du code '+SP[k].n+'…';let o;
+  try{o=await unseal(a,st.admin)}catch(x){m.textContent='Code administrateur incorrect.';$('#a_ok').disabled=false;return}
+  const x=await unlock(k,c,true,mode);if(x!==''){m.textContent=SP[k].n+' : '+x;$('#a_ok').disabled=false;return}
+  o[k]=c;st.admin=await seal(a,o);st.lies=Object.keys(o);save();adm=true;home('Registre '+SP[k].n+' relié à votre accès administrateur.')}}
+const LIES=()=>st.lies||['dkt','cosmos'];
 /* Statut d'accès de la personne connectée, tel que l'application et son Google Sheets l'ont reconnu */
 function access(k){const s=jget(SP[k].sync),nm=String((s.role==='lecteur'?s.who:(jget(SP[k].data).params||{}).utilisateur)||'').trim(),on=!!(s.url&&s.key);
  if(!F[k]||doc(k)?.getElementById('pinOv')||!F[k].t)return{c:'lock',r:'Non connecté',d:'code demandé',n:''};
@@ -147,7 +158,7 @@ function access(k){const s=jget(SP[k].sync),nm=String((s.role==='lecteur'?s.who:
 let whoT='';
 function who(){const el=$('#who');if($('#bar').hidden)return;let a,x='';
  if(cur){a=access(cur);x=[a.n||(a.c==='lock'?'':'sans nom'),a.d,F[cur]?.t&&a.c!=='lock'?'depuis '+F[cur].t:''].filter(Boolean).join(', ')}
- else{const L=Object.keys(SP).map(k=>[SP[k].n,access(k)]);a={...L[0][1]};const all=L.every(v=>v[1].c==='admin');a.c=all?'admin':'';a.r='Administrateur';x=(L.map(v=>v[1].n).find(Boolean)||'sans nom')+', '+(all?'DKT et UNI PHARMA':L.map(v=>v[0]+' : '+(v[1].c==='admin'?'administrateur':v[1].r.toLowerCase())).join(', '))}
+ else{const L=LIES().map(k=>[SP[k].n,access(k)]);a={...L[0][1]};const all=L.every(v=>v[1].c==='admin');a.c=all?'admin':'';a.r='Administrateur';x=(L.map(v=>v[1].n).find(Boolean)||'sans nom')+', '+(all?et(L.map(v=>v[0])):L.map(v=>v[0]+' : '+(v[1].c==='admin'?'administrateur':v[1].r.toLowerCase())).join(', '))}
  const t=a.c+a.r+x;if(t===whoT)return;whoT=t;el.className=a.c;el.innerHTML='<b></b><span></span>';el.firstChild.textContent=a.r;el.lastChild.textContent=el.title=x;el.title=a.r+', '+x}
 /* Chiffres lus dans les données de chaque application, sur cet appareil */
 function stats(k){const x=jget(SP[k].data),D=x.data||{},Q=(D.QUERIES||[]).filter(q=>!['Clôturée','Réponse transmise à l\'autorité'].includes(q.P)),n=new Date(),T=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5;
@@ -155,16 +166,16 @@ function stats(k){const x=jget(SP[k].data),D=x.data||{},Q=(D.QUERIES||[]).filter
  const s=jget(SP[k].sync);return{dos:(D.REGISTRE_AMM||[]).length,prod:(D.PRODUITS||[]).length,lab:(D.LABORATOIRES||[]).length,rep:String((x.params||{}).repLocal||''),q:Q.length,late:due.filter(v=>v<T).length,next:due.filter(v=>v>=T).length?Math.min(...due.filter(v=>v>=T))-T:null,sy:s,on:!!(s.url&&s.key)}}
 const pl=(n,w)=>n+' '+w.split(' ').map(x=>n>1&&x!=='en'&&x!=='retard'?x+'s':x).join(' ');
 function home(note){cur='';$('#scr').innerHTML='';$('#scr').hidden=$('#fr').hidden=true;$('#home').hidden=$('#bar').hidden=false;bar();
- $('#home').innerHTML=`<div><h1>Accueil administrateur</h1><p id="nt" role="status"></p><div class="labs">${Object.keys(SP).map(k=>{const s=stats(k),w=(s.sy.queue||[]).length;
-  const [b,r,t]=!s.dos&&!s.prod?['–',0,'Aucune donnée sur cet appareil']:s.late?[s.late,1,(s.late>1?'questions':'question')+' ABREMA en retard'+(s.next!=null?', prochaine échéance dans '+pl(s.next,'jour'):'')]:s.next!=null?[s.next,0,(s.next>1?'jours':'jour')+' avant la prochaine échéance ABREMA']:[0,0,'question ABREMA en attente'];
-  return `<article class="lab ${k}">${k==='cosmos'?'<img class="lo" src="logo-uni.png" alt="Logo UNI PHARMA" width="300" height="249">':'<img class="lo" src="logo-dkt.png" alt="Logo DKT International Burundi" width="300" height="257">'}<div><h2>${SP[k].n}</h2><p class="rp"></p></div><div><div class="big ${r?'r':''}">${b}</div><p>${t}</p></div><dl><div><dt>Dossiers</dt><dd>${s.dos}</dd></div><div><dt>Produits</dt><dd>${s.prod}</dd></div><div><dt>Questions ouvertes</dt><dd>${s.q}</dd></div></dl>
+ $('#home').innerHTML=`<div><h1>Accueil administrateur</h1><p id="nt" role="status"></p><div class="labs">${Object.keys(SP).map(k=>{const s=stats(k),w=(s.sy.queue||[]).length,nl=!LIES().includes(k);
+  const [b,r,t]=!s.dos&&!s.prod?['–',0,'Aucune donnée sur cet appareil']:s.late?[s.late,1,(s.late>1?'questions':'question')+' '+AU(k)+' en retard'+(s.next!=null?', prochaine échéance dans '+pl(s.next,'jour'):'')]:s.next!=null?[s.next,0,(s.next>1?'jours':'jour')+' avant la prochaine échéance '+AU(k)]:[0,0,'question '+AU(k)+' en attente'];
+  return `<article class="lab ${k}"><img class="lo" src="${LOGO[k][0]}" alt="Logo ${LOGO[k][1]}" width="300" height="${LOGO[k][2]}"><div><h2>${SP[k].n}</h2><p class="rp"></p></div><div><div class="big ${r?'r':''}">${b}</div><p>${t}</p></div><dl><div><dt>Dossiers</dt><dd>${s.dos}</dd></div><div><dt>Produits</dt><dd>${s.prod}</dd></div><div><dt>Questions ouvertes</dt><dd>${s.q}</dd></div></dl>
   <p class="sy ${!s.on||s.sy.err?'r':''}">${!s.on?'Google Sheets non relié':s.sy.err?'Dernière synchronisation en échec':w?pl(w,'envoi')+' en attente':'Synchronisé avec Google Sheets'}</p>
-  <div class="ac"><button class="o" data-o="${k}|">Ouvrir le registre ${SP[k].n}</button><button data-o="${k}|reponses">Réponses ABREMA</button><button data-o="${k}|calendrier">Calendrier</button><button data-o="${k}|acces">Accès des utilisateurs</button><button data-o="${k}|donnees">Import et synchronisation</button></div></article>`}).join('')}</div>
+  ${nl?`<div class="ac"><button class="o" data-rl="${k}">Relier ce registre à mon code ADMIN</button></div></article>`:`<div class="ac"><button class="o" data-o="${k}|">Ouvrir le registre ${SP[k].n}</button><button data-o="${k}|reponses">Réponses ${AU(k)}</button><button data-o="${k}|calendrier">Calendrier</button><button data-o="${k}|acces">Accès des utilisateurs</button><button data-o="${k}|donnees">Import et synchronisation</button></div></article>`}`}).join('')}</div>
  <div class="ft"><button id="h_c">Changer le code administrateur</button><button id="h_r">Supprimer cet accès</button></div><p id="msg" role="status"></p></div>`;
  Object.keys(SP).forEach((k,i)=>{const s=stats(k);document.querySelectorAll('.rp')[i].textContent=[s.rep&&'Représentant local : '+s.rep,s.lab&&s.lab+(s.lab>1?' laboratoires représentés':' laboratoire représenté')].filter(Boolean).join(', ')});
- $('#nt').textContent=typeof note==='string'&&note||'DKT et UNI PHARMA restent deux registres séparés.';
+ $('#nt').textContent=typeof note==='string'&&note||et(Object.keys(SP).map(k=>SP[k].n))+' restent des registres séparés.';
  for(const b of document.querySelectorAll('[data-o]'))b.onclick=()=>{const[k,h]=b.dataset.o.split('|');show(k);const w=F[k].contentWindow;if(w){if(w.location.hash==='#'+(h||'dashboard'))w.history.replaceState(null,'',w.location.pathname);w.location.hash=h||'dashboard'}};
- $('#h_c').onclick=setup;let sure=0;$('#h_r').onclick=()=>{if(!sure++){$('#h_r').textContent='Confirmer la suppression de cet accès';return}delete st.admin;save();adm=false;lock()}}
+ for(const b of document.querySelectorAll('[data-rl]'))b.onclick=()=>relier(b.dataset.rl);$('#h_c').onclick=setup;let sure=0;$('#h_r').onclick=()=>{if(!sure++){$('#h_r').textContent='Confirmer la suppression de cet accès';return}delete st.admin;delete st.lies;save();adm=false;lock()}}
 addEventListener('storage',()=>{if(adm&&!$('#home').hidden){const y=$('#home').scrollTop,t=$('#nt')?.textContent;home(t);$('#home').scrollTop=y}});
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(adm&&hid&&Date.now()-hid>5*60*1000){adm=false;cur='';ask()}});
 async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return adminIn(code);if(RP){RP='';ask()}$('#msg').textContent='Aucun accès administrateur sur cet appareil : créez-le d’abord.';return}const k=Object.keys(SP).find(x=>SP[x].pre.test(code)&&(!RP||x===RP||deux()));
@@ -179,7 +190,7 @@ async function enter(code){if(code.startsWith('ADMIN')){if(st.admin)return admin
  $('#mine').onclick=()=>{show(k);put('pin1',code);doc(k).getElementById('pin2')?.focus()};
  $('#given').onclick=async()=>{show(k);doc(k).getElementById('pinKey')?.click();await until(()=>!doc(k).getElementById('pin2'));put('pin1',code);go()}}
 function ask(add){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#home').innerHTML='';$('#scr').hidden=false;const rp=!add&&LOGO[RP];
- $('#scr').innerHTML=`<form id="cf">${rp?`<img class="rlo" src="${rp[0]}" alt="Logo ${rp[1]}" width="300" height="${rp[2]}">`:''}<h1>${add?"Ajouter un espace":rp?'Registre AMM '+SP[RP].n:"AMM Pilot"}</h1>${add||rp?"":'<p class="sg">Gestion des autorisations de mise sur le marché</p>'}<p>${add?'Saisissez le code de l’autre registre.':rp?'Saisissez votre code d’accès. Il commence par '+SP[RP].ex+(st.admin?', ou par ADMIN pour les deux registres.':'.'):'Saisissez votre code d’accès : il ouvre le registre auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required><label class="shw"><input type="checkbox" class="sh"> Afficher le code</label><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${done()?'':INS}${st.admin||add||rp?'':'<button type="button" class="lk" id="mkA" style="margin-top:14px;width:100%">Créer un accès administrateur</button>'}</form>`;if($('#mkA'))$('#mkA').onclick=setup;
+ $('#scr').innerHTML=`<form id="cf">${rp?`<img class="rlo" src="${rp[0]}" alt="Logo ${rp[1]}" width="300" height="${rp[2]}">`:''}<h1>${add?"Ajouter un espace":rp?'Registre AMM '+SP[RP].n:"AMM Pilot"}</h1>${add||rp?"":'<p class="sg">Gestion des autorisations de mise sur le marché</p>'}<p>${add?'Saisissez le code de l’autre registre.':rp?'Saisissez votre code d’accès. Il commence par '+SP[RP].ex+(st.admin?', ou par ADMIN pour tous les registres.':'.'):'Saisissez votre code d’accès : il ouvre le registre auquel vous avez droit.'}</p><label for="cd">Code d’accès</label><input id="cd" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required><label class="shw"><input type="checkbox" class="sh"> Afficher le code</label><p id="msg" role="status"></p><button class="b p">Ouvrir</button>${add?'<button type="button" class="b" id="bk">Retour</button>':''}${done()?'':INS}${st.admin||add||rp?'':'<button type="button" class="lk" id="mkA" style="margin-top:14px;width:100%">Créer un accès administrateur</button>'}</form>`;if($('#mkA'))$('#mkA').onclick=setup;
  $('#cd').oninput=()=>{$('#msg').textContent=''};$('#cf').onsubmit=e=>{e.preventDefault();enter($('#cd').value.trim())};if(add)$('#bk').onclick=()=>show(cur||st.sp[0]);if($('#ins'))$('#ins').onclick=install;$('#cd').focus()}
 function manage(){if(adm||st.admin)return lock();$('#bar').hidden=$('#fr').hidden=true;$('#scr').hidden=false;
  $('#scr').innerHTML=`<div><h1>Registre de cet appareil</h1><p>Retirer ce registre le masque ici. Ses données ne sont pas effacées.</p>${[cur].filter(Boolean).map(k=>`<div class="sp"><b>${SP[k].n}</b><button type="button" data-rm="${k}">Retirer</button></div>`).join('')}${done()?'':INS}<p id="msg" role="status"></p>${RP?'':'<button class="b" id="mkA">Créer un accès administrateur</button>'}<button class="b" id="bk">Retour</button></div>`;if($('#mkA'))$('#mkA').onclick=setup;
@@ -201,7 +212,7 @@ $('#mg').onclick=manage;
 ico();const boot=()=>st.admin||AD?ask():debut();AD&&!st.admin?setup():boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v24').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v25').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
