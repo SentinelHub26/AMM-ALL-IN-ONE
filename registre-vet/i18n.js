@@ -9,8 +9,7 @@ Réponses|Responses
 Calendrier|Calendar
 Registres|Registers
 Navigation principale|Main navigation
-AMM VET, tableau de bord|MA VET, dashboard
-AMM DKT, tableau de bord|MA DKT, dashboard
+AMM EMPIRE MEDICAL SUPPLIES LTD, tableau de bord|EMPIRE MEDICAL SUPPLIES LTD MA register, dashboard
 Installer|Install
 Se déconnecter (verrouiller l'application)|Sign out (lock the application)
 Se déconnecter|Sign out
@@ -30,13 +29,11 @@ L'application est installée, mais cet appareil ne contient encore aucun dossier
 La base partagée ne contient encore aucun dossier.|The shared database does not contain any dossier yet.
 Accès en consultation : les données arriveront dès que l'administrateur les aura envoyées.|Read-only access: the data will arrive as soon as the administrator has sent it.
 Choisir le classeur Excel|Choose the Excel workbook
-Choisir le classeur Excel DKT|Choose the DKT Excel workbook
 Fichier .xlsx, ou sauvegarde .json de cette application.|.xlsx file, or .json backup from this application.
 Rejoindre un registre déjà partagé|Join a register that is already shared
 Scanner le QR code|Scan the QR code
 Saisir un code personnel|Enter a personal code
-Icône AMM VET|MA VET icon
-Icône AMM DKT|MA DKT icon
+Icône AMM EMPIRE MEDICAL SUPPLIES LTD|EMPIRE MEDICAL SUPPLIES LTD MA register icon
 Installez l'application sur cet appareil|Install the application on this device
 Icône sur l'écran d'accueil, ouverture en plein écran, fonctionnement hors connexion.|Home screen icon, full-screen display, works offline.
 Installer l'application|Install the application
@@ -48,7 +45,6 @@ Choisissez un code d'accès commençant par|Choose an access code starting with
 , suivi d'au moins # caractères (lettres, chiffres ou symboles)|, followed by at least # characters (letters, digits or symbols)
 Nouvelle règle : le code d'accès doit commencer par|New rule: the access code must start with
 . Choisissez un nouveau code (au moins # caractères en tout).|. Choose a new code (at least # characters in total).
-. Choisissez un nouveau code (DKT suivi d'au moins # caractères).|. Choose a new code (DKT followed by at least # characters).
 Le code doit commencer par|The code must start with
 (en majuscules).|(in capital letters).
 Code d'accès|Access code
@@ -63,7 +59,6 @@ J'ai un code personnel fourni par l'administrateur|I have a personal code from t
 Entrez le|Enter the
 code personnel|personal code
 fourni par l'administrateur (ex. VET-XXXXXX). Il servira aussi à déverrouiller l'application sur cet appareil.|provided by the administrator (e.g. VET-XXXXXX). It will also unlock the application on this device.
-fourni par l'administrateur (ex. DKT-XXXXXX). Il servira aussi à déverrouiller l'application sur cet appareil.|provided by the administrator (e.g. DKT-XXXXXX). It will also unlock the application on this device.
 Se connecter|Sign in
 Créer plutôt un code pour cet appareil|Create a code for this device instead
 Code incorrect.|Incorrect code.
@@ -85,7 +80,6 @@ Session administrateur|Administrator session
 Session fermée|Session closed
 Aucun code d'accès défini|No access code defined
 Le code doit comporter de # à # caractères en tout, sans espace.|The code must have # to # characters in total, without spaces.
-Le code doit comporter de # à # caractères (DKT + au moins #), sans espace.|The code must have # to # characters (DKT + at least #), without spaces.
 Code refusé : ce n'est ni le code de cet appareil, ni un code reconnu par le Google Sheets {a}. Si vous venez de changer la clé dans le script, déployez une « Nouvelle version ».|Code refused: it is neither this device's code nor a code recognised by the {a} Google Sheets. If you have just changed the key in the script, deploy a "New version".
 Connexion impossible : {a}|Unable to sign in: {a}
 L'application sera verrouillée et votre code d'accès vous sera demandé pour revenir. Vos données restent enregistrées sur cet appareil.|The application will be locked and you will need your access code to return. Your data stays saved on this device.
@@ -629,19 +623,16 @@ Ce que cette personne peut voir|What this person can see
 Équipe {a} : tous les laboratoires|{a} team: all laboratories
 {a} : ses produits uniquement|{a}: its own products only
 Code d'accès personnel (commence par VET)|Personal access code (starts with VET)
-Code d'accès personnel (commence par DKT)|Personal access code (starts with DKT)
 Un code est proposé automatiquement ; vous pouvez le modifier. Il ne sera plus affiché après validation : notez-le ou transmettez-le par le QR code qui suit.|A code is suggested automatically; you can change it. It will not be shown again after validation: write it down or share it with the QR code that follows.
 Attribuer ce code|Assign this code
 Créer l'accès|Create the access
 Le code doit commencer par VET et comporter au moins # caractères, sans espace.|The code must start with VET and have at least # characters, without spaces.
-Le code doit commencer par DKT et comporter au moins # caractères, sans espace.|The code must start with DKT and have at least # characters, without spaces.
 Enregistrement…|Saving…
 Choisissez ce que cette personne peut voir.|Choose what this person can see.
 le script Google doit d'abord être mis à jour (version #) pour limiter un accès à un laboratoire|the Google script must first be updated (version #) to restrict access to one laboratory
 Accès créé pour {a}|Access created for {a}
 Code d'accès personnel (consultation seule) :|Personal access code (read-only):
 Sur l'appareil du responsable : scannez ce QR code, installez l'application et choisissez un code de verrouillage commençant par VET. Il sera connecté en consultation, à son nom.|On the user's device: scan this QR code, install the application and choose a lock code starting with VET. The user will be signed in read-only, under their name.
-Sur l'appareil du responsable : scannez ce QR code, installez l'application et choisissez un code de verrouillage commençant par DKT. Il sera connecté en consultation, à son nom.|On the user's device: scan this QR code, install the application and choose a lock code starting with DKT. The user will be signed in read-only, under their name.
 Autre méthode : dans l'application du responsable, Import / export → Synchronisation, saisir l'URL du script et ce code comme clé.|Other method: in the user's application, Import / export → Synchronisation, enter the script URL and this code as the key.
 ⚠ Ce code ne sera plus affiché. Transmettez-le uniquement à {a}.|⚠ This code will not be shown again. Give it only to {a}.
 Copier le lien|Copy the link
@@ -875,7 +866,6 @@ Suppression|Deletion
 Date et heure|Date and time
 Feuille|Sheet
 Enregistrement concerné|Record concerned
-Relie ce téléphone au Google Sheets « AMM DKT – Base de synchronisation » : chaque saisie y est envoyée, et les données des autres téléphones sont récupérées à l'ouverture.|Links this phone to the "AMM DKT – Base de synchronisation" Google Sheets: every entry is sent there, and data from other phones is retrieved when the application opens.
 {a}, déposé le #|{a}, submitted on #
 jours restants, #|days left, #
 jour restant, #|day left, #
@@ -1373,7 +1363,6 @@ Import local OK – envoi Google Sheets en échec : {a}|Local import OK – send
 Import impossible : {a}|Unable to import: {a}
 Icône Installer réaffichée|Install icon shown again
 Remplacer toutes les données par celles du classeur d'origine (COSMOS, #) ? Les modifications faites depuis dans l'application seront perdues.|Replace all data with the data from the original workbook (COSMOS, #)? Changes made since in the application will be lost.
-Remplacer toutes les données par celles du classeur d'origine (DKT, #) ? Les modifications faites depuis dans l'application seront perdues.|Replace all data with the data from the original workbook (DKT, #)? Changes made since in the application will be lost.
 Données d'origine rechargées|Original data reloaded
 Vider TOUTES les données (les paramètres et listes sont conservés) ? Pensez à exporter une sauvegarde avant.|Clear ALL data (settings and lists are kept)? Remember to export a backup first.
 Données vidées|Data cleared
@@ -1409,8 +1398,7 @@ Seul l'administrateur peut générer un QR code|Only the administrator can gener
 Lecteur de QR code indisponible|QR code reader unavailable
 Accès à la caméra refusé ou impossible. Scannez plutôt le code avec l'appareil photo du téléphone.|Camera access refused or impossible. Scan the code with the phone's camera instead.
 Appareil connecté – récupération des données…|Device connected – retrieving data…
-Ce QR code n'est pas un code de connexion AMM VET.|This QR code is not a MA VET connection code.
-Ce QR code n'est pas un code de connexion AMM DKT.|This QR code is not a MA DKT connection code.
+Ce QR code n'est pas un code de connexion AMM EMPIRE MEDICAL SUPPLIES LTD.|This QR code is not an EMPIRE MEDICAL SUPPLIES LTD MA register connection code.
 cet appareil n'est pas encore relié au Google Sheets {a}. Scannez le QR code fourni par l'administrateur.|this device is not linked to the {a} Google Sheets yet. Scan the QR code provided by the administrator.
 Requête illisible|Unreadable request
 Clé de synchronisation invalide|Invalid synchronisation key
@@ -1468,7 +1456,6 @@ Ajouter un espace avec un code|Add a register with a code
 Ajouter un espace|Add a register
 Saisissez le code de l'autre registre.|Enter the code of the other register.
 Accès administrateur|Administrator access
-Un seul code ouvrira ensuite DKT et VET, avec une page d'accueil pour les gérer.|A single code will then open DKT and VET, with a home page to manage them.
 Votre code {a} (code de cet appareil ou clé administrateur)|Your {a} code (code of this device or administrator key)
 Nouveau code administrateur, commençant par ADMIN|New administrator code, starting with ADMIN
 Confirmer ce code|Confirm this code
@@ -1485,10 +1472,8 @@ pas de réponse|no response
 Si {a} n'a encore jamais été ouvert sur cet appareil, vous pouvez y enregistrer ce code.|If {a} has never been opened on this device, you can save this code there.
 Enregistrer ce code pour {a}|Save this code for {a}
 Accueil|Home
-DKT et VET|DKT and VET
 Accueil administrateur|Administrator home
 Accès administrateur créé. Notez bien votre code : il ne peut pas être récupéré.|Administrator access created. Write down your code: it cannot be recovered.
-DKT et VET restent deux registres séparés.|DKT and VET remain two separate registers.
 Représentant local : {a}, # laboratoires représentés|Local representative: {a}, # laboratories represented
 Représentant local : {a}, # laboratoire représenté|Local representative: {a}, # laboratory represented
 question ABREVPA en retard|ABREVPA question overdue
@@ -1503,8 +1488,7 @@ Import et synchronisation|Import and synchronisation
 Changer le code administrateur|Change the administrator code
 Supprimer cet accès|Delete this access
 Confirmer la suppression de cet accès|Confirm deletion of this access
-AMM VET|MA VET
-AMM DKT|MA DKT
+AMM EMPIRE MEDICAL SUPPLIES LTD|EMPIRE MEDICAL SUPPLIES LTD MA register
 Modification {a}|Change: {a}
 Un|An
 fichier d'ajout|add-on file

@@ -1633,6 +1633,8 @@ Documents complémentaires requis (anglais)|Additional documents required (Engli
 Commentaires (anglais)|Comments (English)
 Traduction anglaise à refaire|English translation to be redone
 Réf. {a} du {b}|Ref. {a} of {b}
+# laboratoire représenté|# laboratory represented
+# laboratoires représentés|# laboratories represented
 Un seul code ouvrira ensuite tous les registres, avec une page d'accueil pour les gérer.|A single code will then open all the registers, with a home page to manage them.
 Votre code {a} (code de cet appareil ou clé administrateur), facultatif|Your {a} code (code of this device or administrator key), optional
 Ouverture des registres…|Opening the registers…
@@ -1643,8 +1645,8 @@ Clé administrateur {a}|{a} administrator key
 Votre code ADMIN actuel|Your current ADMIN code
 Relier|Link
 Registre {a} relié à votre accès administrateur.|{a} register linked to your administrator access.
-DKT, UNI PHARMA et VET restent des registres séparés.|DKT, UNI PHARMA and VET remain separate registers.
-DKT, UNI PHARMA et VET|DKT, UNI PHARMA and VET
+DKT, UNI PHARMA et EMPIRE MEDICAL SUPPLIES LTD restent des registres séparés.|DKT, UNI PHARMA and EMPIRE MEDICAL SUPPLIES LTD remain separate registers.
+DKT, UNI PHARMA et EMPIRE MEDICAL SUPPLIES LTD|DKT, UNI PHARMA and EMPIRE MEDICAL SUPPLIES LTD
 question ABREVPA en retard|ABREVPA question overdue
 questions ABREVPA en retard|ABREVPA questions overdue
 question ABREVPA en attente|ABREVPA question pending

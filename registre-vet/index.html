@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registre AMM VET</title>
-<meta name="claude:search" content="Application mobile de suivi réglementaire des dossiers d'Autorisation de Mise sur le Marché (AMM) des laboratoires représentés par VET au Burundi. On y suit les dossiers, les questions de l'autorité, les échanges, échéances, paiements, produits et fabricants, avec alertes, contrôles qualité, rapports et export Excel. Interface en français, organisée par produit et par action : compte à rebours des échéances, tableau des réponses, calendrier.">
+<title>Registre AMM EMPIRE MEDICAL SUPPLIES LTD</title>
+<meta name="claude:search" content="Application mobile de suivi réglementaire des dossiers d'Autorisation de Mise sur le Marché (AMM) des laboratoires représentés par EMPIRE MEDICAL SUPPLIES LTD au Burundi. On y suit les dossiers, les questions de l'autorité, les échanges, échéances, paiements, produits et fabricants, avec alertes, contrôles qualité, rapports et export Excel. Interface en français, organisée par produit et par action : compte à rebours des échéances, tableau des réponses, calendrier.">
 <meta name="theme-color" content="#3b1f3f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AMM VET">
+<meta name="apple-mobile-web-app-title" content="AMM EMPIRE MEDICAL SUPPLIES LTD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ a{color:light-dark(#8a2f96,var(--sky))}
 </style>
 <div class="app">
 <div id="side" hidden><button id="burger"></button><div id="navlinks"></div><a id="outSide"></a></div>
-<header class="hd"><a class="brandx" href="#dashboard" data-k="dashboard" aria-label="AMM VET, tableau de bord"><img src="logo-vet.png" alt="" width="300" height="249">AMM <span>VET</span></a><nav id="tabs" aria-label="Navigation principale"></nav><span class="sp"></span><span id="whoChip" class="whochip" title=""></span><button id="instBtn" class="btn p" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="outl">Installer</span></button><button id="outBtn" class="btn" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px" title="Se déconnecter (verrouiller l’application)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="outl">Déconnexion</span></button></header>
+<header class="hd"><a class="brandx" href="#dashboard" data-k="dashboard" aria-label="AMM EMPIRE MEDICAL SUPPLIES LTD, tableau de bord"><img src="logo-vet.png" alt="" width="300" height="249">AMM <span>EMPIRE MEDICAL SUPPLIES LTD</span></a><nav id="tabs" aria-label="Navigation principale"></nav><span class="sp"></span><span id="whoChip" class="whochip" title=""></span><button id="instBtn" class="btn p" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px"><img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px"><span class="outl">Installer</span></button><button id="outBtn" class="btn" hidden style="display:none;align-items:center;gap:6px;min-height:40px;padding:6px 12px" title="Se déconnecter (verrouiller l’application)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="outl">Déconnexion</span></button></header>
 <div class="pt" id="pt"><h1 id="ttl">Tableau de bord</h1><small id="syncInfo"></small></div>
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -239,7 +239,7 @@ h2.sec:has(.ll){display:flex;align-items:center;gap:14px;flex-wrap:wrap}h2.sec:h
 .todo button:has(.ll){grid-template-columns:10px auto minmax(0,1fr) auto}
 .phd .ll{height:52px;display:block;margin:10px 0 0;box-shadow:0 10px 20px -10px #000a}.dayz .ll{height:66px;margin-bottom:22px;box-shadow:0 14px 26px -12px #000c}
 @media(max-width:600px){.todo .ll{height:36px;padding:5px 7px}h2.sec .ll{height:54px}}
-@media(max-width:720px){.brandx{gap:8px}.brandx span{display:none}.brandx img{height:42px}}
+@media(max-width:1240px){.brandx span{display:none}}@media(max-width:720px){.brandx{gap:8px}.brandx span{display:none}.brandx img{height:42px}}
 /* Photos des produits */
 .pc .im.ph{width:84px;height:84px;top:14px;right:14px;object-fit:cover;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--edge),0 10px 18px -8px var(--shc)}
 .phs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.phs:empty{display:none}
@@ -845,7 +845,7 @@ function exportTable(name,e,rows,cols){if(!window.XLSX){toast('Bibliothèque Exc
 function exportAll(){if(!window.XLSX){toast('Bibliothèque Excel indisponible (hors ligne ?)');return}const wb=XLSX.utils.book_new();
  for(const e in ENT){const cols=['A',...FIELDS(e).map(f=>f.k),...calcKeys(e)];XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sheetRows(e,S.data[e]||[],cols).length?sheetRows(e,S.data[e]||[],cols):[Object.fromEntries(cols.map(k=>[label(e,k),'']))]),e.slice(0,31))}
  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(ALERTS.map(a=>({'Niveau':a.lv,'Type':ATYPES[a.t-1],'Référence':a.id,'Objet':a.txt,'Échéance':fmtD(a.due),'Jours restants':a.d}))),'ALERTES');
- saveFile('Registre AMM VET '+fromDn(TD)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+ saveFile('Registre AMM EMPIRE MEDICAL SUPPLIES LTD '+fromDn(TD)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 function backupJSON(){const o={app:'amm-registre',version:1,exported:nowStamp(),...cfgObj(),data:Object.fromEntries(Object.entries(S.data).map(([e,a])=>[e,a.map(r=>e==='PRODUITS'?phOut(stripCalc(r)):stripCalc(r))]))};saveFile('Sauvegarde AMM '+fromDn(TD)+'.json',new Blob([JSON.stringify(o,null,1)],{type:'application/json'}))}
 function readXlsx(buf){const wb=XLSX.read(buf,{type:'array',cellDates:true});const data={};let n=0;
  for(const e in ENT){const ws=wb.Sheets[e];if(!ws)continue;if(ws.A1&&String(ws.A1.v).trim()===label(e,'A'))throw new Error('ce fichier est un export de consultation, il ne se réimporte pas. Utilisez la sauvegarde complète .json ou le classeur d’origine');const rows=XLSX.utils.sheet_to_json(ws,{header:'A',range:5,defval:'',raw:true});const fk=FIELDS(e).map(f=>f.k);const out=[];
@@ -908,7 +908,7 @@ const NEXT=['Marquer transmise au laboratoire','Réponse reçue du laboratoire',
 const STC=['var(--acc)','#f3c14b','#5fb8e0','#35a58d','#1f6e5e'];
 const stg=q=>{const i=ST.findIndex(s=>s[1].includes(q.P));return i<0?0:i};
 const Dt=e=>S.data[e]||[];
-/* VET est le représentant local de plusieurs laboratoires : chaque produit est rattaché au sien */
+/* EMPIRE MEDICAL SUPPLIES LTD est le représentant local de plusieurs laboratoires : chaque produit est rattaché au sien */
 const labId=p=>p?(p.AB||Dt('REGISTRE_AMM').find(d=>d.G===p.A)?.E||''):'';
 const labName=p=>IDX.LABORATOIRES[labId(p)]?.B||'';
 /* Logos fournis par les laboratoires, reconnus à leur nom */
@@ -1145,7 +1145,7 @@ const TABS=[['dashboard','Tableau<span class="lx"> de bord</span>','<rect x="3" 
 function renderNav(){const n=view.name,cur=n==='produit'?'produits':['dashboard','produits','reponses','calendrier'].includes(n)?n:'registres';const a=Dt('QUERIES').filter(q=>isOpen(q)).length;
  $('#tabs').innerHTML=TABS.map(([k,l,p])=>`<button type="button" data-tab="${k}" ${k==='dashboard'?'aria-label="Tableau de bord"':''} class="${cur===k?'on':''}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}${k==='reponses'&&a?`<i>${a}</i>`:''}</button>`).join('');
  for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>go(b.dataset.tab);$('#pt').hidden=n==='dashboard'||n==='produit'}
-function setTitle(t){$('#ttl').textContent=t;document.title=t+' – AMM VET';if(typeof applyRole==='function'&&STANDALONE)applyRole()}
+function setTitle(t){$('#ttl').textContent=t;document.title=t+' – AMM EMPIRE MEDICAL SUPPLIES LTD';if(typeof applyRole==='function'&&STANDALONE)applyRole()}
 
 /* ---------- Aide ---------- */
 function vHelp(){setTitle('Aide');$('#main').innerHTML=`<div class="card" style="max-width:900px">
@@ -1231,13 +1231,13 @@ addEventListener('appinstalled',()=>{instPrompt=null;toast('Application install�
 function showInstall(){const on=canInstall();const b=document.getElementById('instBtn');if(b){b.hidden=!on;b.style.display=on?'inline-flex':'none'}const p=document.getElementById('pinInst');if(p)p.style.display=on?'flex':'none'}
 async function doInstall(){if(instPrompt){instPrompt.prompt();try{const r=await instPrompt.userChoice;if(r.outcome==='accepted'){toast('Installation en cours…');markInstalled()}}catch(e){}instPrompt=null;showInstall();return}
  const ios=isIOS(),android=/android/i.test(navigator.userAgent);
- $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box" style="max-width:460px"><h3 style="display:flex;align-items:center;gap:10px"><img src="icon-192.png" alt="" width="40" height="40" style="border-radius:10px">Installer AMM VET</h3>
+ $('#modalRoot').innerHTML=`<div class="modal" id="mdl"><div class="box" style="max-width:460px"><h3 style="display:flex;align-items:center;gap:10px"><img src="icon-192.png" alt="" width="40" height="40" style="border-radius:10px">Installer AMM EMPIRE MEDICAL SUPPLIES LTD</h3>
  ${ios?`<ol style="padding-left:20px;line-height:1.7"><li>Ouvrez cette page dans <b>Safari</b> (pas Chrome).</li><li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li><li>Choisissez <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li></ol>`
  :android?`<ol style="padding-left:20px;line-height:1.7"><li>Dans <b>Chrome</b>, touchez le menu <b>⋮</b> en haut à droite.</li><li>Choisissez <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.</li><li>Confirmez avec <b>Installer</b>.</li></ol>`
- :`<ol style="padding-left:20px;line-height:1.7"><li>Dans <b>Chrome</b> ou <b>Edge</b>, cliquez sur l’icône d’installation (écran avec une flèche) à droite de la barre d’adresse.</li><li>Ou menu <b>⋮</b> → <b>« Installer AMM VET »</b>.</li></ol>`}
- <p class="mute" style="font-size:13.5px">L’icône verte <b>AMM VET</b> apparaîtra ensuite sur l’écran d’accueil ; l’application s’ouvrira en plein écran et fonctionnera hors connexion.</p>
+ :`<ol style="padding-left:20px;line-height:1.7"><li>Dans <b>Chrome</b> ou <b>Edge</b>, cliquez sur l’icône d’installation (écran avec une flèche) à droite de la barre d’adresse.</li><li>Ou menu <b>⋮</b> → <b>« Installer AMM EMPIRE MEDICAL SUPPLIES LTD »</b>.</li></ol>`}
+ <p class="mute" style="font-size:13.5px">L’icône verte <b>AMM EMPIRE MEDICAL SUPPLIES LTD</b> apparaîtra ensuite sur l’écran d’accueil ; l’application s’ouvrira en plein écran et fonctionnera hors connexion.</p>
  <div class="bar" style="justify-content:flex-end;margin:0"><button class="btn" id="instDone">Déjà installée – masquer l’icône</button><button class="btn p" id="cx">Compris</button></div></div></div>`;$('#cx').onclick=closeForm;$('#instDone').onclick=()=>{closeForm();markInstalled()}}
-function installCard(){if(!STANDALONE)return '';if(!canInstall())return '';return `<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:var(--sky)"><img src="icon-192.png" alt="Icône AMM VET" width="56" height="56" style="border-radius:14px;flex:none"><div style="flex:1 1 200px"><b>Installez l’application sur cet appareil</b><div class="mute" style="font-size:14px">Icône sur l’écran d’accueil, ouverture en plein écran, fonctionnement hors connexion.</div></div><button class="btn p" id="instCard">Installer l’application</button></div>`}
+function installCard(){if(!STANDALONE)return '';if(!canInstall())return '';return `<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:var(--sky)"><img src="icon-192.png" alt="Icône AMM EMPIRE MEDICAL SUPPLIES LTD" width="56" height="56" style="border-radius:14px;flex:none"><div style="flex:1 1 200px"><b>Installez l’application sur cet appareil</b><div class="mute" style="font-size:14px">Icône sur l’écran d’accueil, ouverture en plein écran, fonctionnement hors connexion.</div></div><button class="btn p" id="instCard">Installer l’application</button></div>`}
 
 /* ---------- QR code d'installation / connexion ---------- */
 const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1274,7 +1274,7 @@ async function scanQR(){try{await loadScript('jsQR.js')}catch(e){toast('Lecteur 
  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){$('#qrM').textContent='Accès à la caméra refusé ou impossible. Scannez plutôt le code avec l’appareil photo du téléphone.';return}
  const v=$('#qrV'),c=$('#qrC'),ctx=c.getContext('2d',{willReadFrequently:true});v.srcObject=scanStream;await v.play().catch(()=>{});
  const tick=async()=>{if(!scanStream)return;if(v.readyState>=2){c.width=v.videoWidth;c.height=v.videoHeight;ctx.drawImage(v,0,0);const code=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);
-   if(code&&code.data){if(applyConnect(code.data)){stopScan();closeForm();toast('Appareil connecté – récupération des données…');await pullSync(false);if(view.name==='donnees')vData();return}else $('#qrM').textContent='Ce QR code n’est pas un code de connexion AMM VET.'}}
+   if(code&&code.data){if(applyConnect(code.data)){stopScan();closeForm();toast('Appareil connecté – récupération des données…');await pullSync(false);if(view.name==='donnees')vData();return}else $('#qrM').textContent='Ce QR code n’est pas un code de connexion AMM EMPIRE MEDICAL SUPPLIES LTD.'}}
   requestAnimationFrame(tick)};tick()}
 const BOOT_CONNECT=STANDALONE&&applyConnect(location.hash);
 if(BOOT_CONNECT){try{history.replaceState(null,'',location.pathname)}catch(e){}}
@@ -1416,7 +1416,7 @@ function pinInit(){pinScreen(getPin()?'unlock':'set');document.addEventListener(
 function pinScreen(kind){const old=document.getElementById('pinOv');if(old)old.remove();const ov=document.createElement('div');ov.id='pinOv';
  ov.style.cssText='position:fixed;inset:0;z-index:100;background:#3b1f3f;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px';
  const set=kind==='set'||kind==='upgrade';const canCancel=(kind==='set'||kind==='key')&&!!getPin();
- ov.innerHTML=`<form id="pinF" style="width:100%;max-width:340px;text-align:center"><img src="logo-vet.png" alt="Logo VET" width="300" height="249" style="width:132px;height:auto;margin:0 auto 14px;display:block"><div style="font-size:34px;font-weight:300;line-height:1.1">AMM VET</div><p style="color:#e7b8f0;margin:6px 0 22px">${esc(S.params.repLocal||'Gestion réglementaire')}</p>
+ ov.innerHTML=`<form id="pinF" style="width:100%;max-width:340px;text-align:center"><img src="logo-vet.png" alt="Logo EMPIRE MEDICAL SUPPLIES LTD" width="300" height="249" style="width:132px;height:auto;margin:0 auto 14px;display:block"><div style="font-size:34px;font-weight:300;line-height:1.1">Registre AMM</div><p style="color:#e7b8f0;margin:6px 0 22px">${esc(S.params.repLocal||'Gestion réglementaire')}</p>
  <p id="pinMsg" style="margin:0 0 10px">${kind==='key'?'Entrez le <b>code personnel</b> fourni par l’administrateur (ex. VET-XXXXXX). Il servira aussi à déverrouiller l’application sur cet appareil.':set?(kind==='upgrade'?'Nouvelle règle : le code d’accès doit commencer par <b>VET</b>. Choisissez un nouveau code (au moins 9 caractères en tout).':'Choisissez un code d’accès commençant par <b>VET</b>, d’au moins 9 caractères (lettres, chiffres ou symboles)'):'Entrez votre code d’accès<br><span style="font-size:13px;color:#e6cfea">Code de cet appareil, ou code personnel fourni par l’administrateur</span>'}</p>
  <input id="pin1" class="f" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" style="text-align:center;font-size:22px;letter-spacing:4px;background:#55305a;color:#fff;border-color:#6a4270" aria-label="Code d’accès"><label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:13.5px;color:#e6cfea"><input type="checkbox" id="pinNum" style="width:18px;height:18px"> Clavier numérique</label><label style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:13.5px;color:#e6cfea"><input type="checkbox" id="pinShow" style="width:18px;height:18px"> Afficher le code</label>
  ${set?'<input id="pin2" class="f" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Confirmer" style="margin-top:10px;text-align:center;font-size:22px;letter-spacing:4px;background:#55305a;color:#fff;border-color:#6a4270" aria-label="Confirmer le code PIN">':''}

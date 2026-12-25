@@ -57,7 +57,10 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 #sw{grid-area:sw}#sw button{padding:0 clamp(6px,3vw,18px)}#bar .lgb{grid-area:lg;min-height:44px!important;margin:0!important}#mg{grid-area:mg;padding:0 2px 0 6px}#ib{grid-area:ib;justify-self:start;padding:0}
 #who{grid-area:who;flex-direction:column;align-items:flex-start;gap:2px;overflow:visible}#who span{padding:0;line-height:1.25;overflow-wrap:anywhere}}
 @media (max-width:345px){#sw button{font-size:15px;padding:0 6px}}
+.lab.vet h2{font-size:21px;line-height:1.15}@media (max-width:430px){#sw button:only-child:has(.fn){white-space:normal;font-size:15px;line-height:1.1;text-align:left;padding:4px 10px}}
+.sn{display:none}@media (max-width:900px){#sw button:nth-child(n+2) .fn{display:none}#sw button:nth-child(n+2) .sn{display:inline}}
 @media (max-width:430px){#sw:has(button:nth-child(4)) button{font-size:14.5px;padding:0 clamp(4px,1.7vw,9px)}}
+@media (max-width:345px){#sw:has(button:nth-child(4)) button{font-size:13px;padding:0 4px}}
 .rlo{display:block;width:140px;height:auto;margin:0 0 18px;filter:drop-shadow(0 8px 12px #0007)}
 </style>
 </head>
@@ -71,7 +74,7 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32p
 <script>
 {
 /* Espaces étanches : chaque application garde ses données, son code, sa synchronisation et ses mises à jour. */
-const SP={dkt:{n:'DKT',pre:/^DKT/,ex:'DKT',url:'../AMM-Registre/',data:'amm-dkt-registre-v1',sync:'amm-registre-sync',pin:'amm-registre-pin'},cosmos:{n:'UNI PHARMA',pre:/^(UNI|COSMOS)/,ex:'UNI',url:'../AMM-COSMOS/',data:'amm-cosmos-registre-v1',sync:'amm-cosmos-sync',pin:'amm-cosmos-pin'},vet:{n:'VET',pre:/^VET/,ex:'VET',url:'registre-vet/',data:'amm-vet-registre-v1',sync:'amm-vet-sync',pin:'amm-vet-pin',au:'ABREVPA'}};
+const SP={dkt:{n:'DKT',pre:/^DKT/,ex:'DKT',url:'../AMM-Registre/',data:'amm-dkt-registre-v1',sync:'amm-registre-sync',pin:'amm-registre-pin'},cosmos:{n:'UNI PHARMA',pre:/^(UNI|COSMOS)/,ex:'UNI',url:'../AMM-COSMOS/',data:'amm-cosmos-registre-v1',sync:'amm-cosmos-sync',pin:'amm-cosmos-pin'},vet:{n:'EMPIRE MEDICAL SUPPLIES LTD',s:'EMPIRE',pre:/^VET/,ex:'VET',url:'registre-vet/',data:'amm-vet-registre-v1',sync:'amm-vet-sync',pin:'amm-vet-pin',au:'ABREVPA'}};
 const AU=k=>SP[k].au||'ABREMA',et=L=>L.length>1?L.slice(0,-1).join(', ')+' et '+L[L.length-1]:L.join('');
 const KEY='amm-all-in-one',$=s=>document.querySelector(s);
 let st={sp:[],last:''};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.sp))st={sp:x.sp.filter(k=>SP[k]),last:x.last||''}}catch(e){}
@@ -93,7 +96,7 @@ const done=()=>{try{return inst()||localStorage.getItem(KEY+'-inst')==='1'}catch
 const INS='<button type="button" class="b" id="ins"><img src="icon-192.png" alt="">Installer sur cet appareil</button>';
 
 function bar(){const L=adm?LIES():[cur];
- $('#sw').innerHTML=(adm?`<button type="button" class="hm ${cur?'':'on'}" aria-pressed="${!cur}" data-k="">Accueil</button>`:'')+L.filter(Boolean).map(k=>`<button type="button" class="${k} ${k===cur?'on':''}" aria-pressed="${k===cur}" data-k="${k}">${SP[k].n}</button>`).join('');
+ $('#sw').innerHTML=(adm?`<button type="button" class="hm ${cur?'':'on'}" aria-pressed="${!cur}" data-k="">Accueil</button>`:'')+L.filter(Boolean).map(k=>`<button type="button" class="${k} ${k===cur?'on':''}" aria-pressed="${k===cur}" data-k="${k}" aria-label="${SP[k].n}">${SP[k].s?`<span class="fn">${SP[k].n}</span><span class="sn">${SP[k].s}</span>`:SP[k].n}</button>`).join('');
  $('#mg').textContent=adm||st.admin?'Verrouiller':'Gérer';
  for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>b.dataset.k?show(b.dataset.k):home();setTimeout(who)}
 function show(k){cur=k;$('#scr').hidden=$('#home').hidden=true;$('#bar').hidden=$('#fr').hidden=false;mount(k);
@@ -172,7 +175,7 @@ function home(note){cur='';$('#scr').innerHTML='';$('#scr').hidden=$('#fr').hidd
   <p class="sy ${!s.on||s.sy.err?'r':''}">${!s.on?'Google Sheets non relié':s.sy.err?'Dernière synchronisation en échec':w?pl(w,'envoi')+' en attente':'Synchronisé avec Google Sheets'}</p>
   ${nl?`<div class="ac"><button class="o" data-rl="${k}">Relier ce registre à mon code ADMIN</button></div></article>`:`<div class="ac"><button class="o" data-o="${k}|">Ouvrir le registre ${SP[k].n}</button><button data-o="${k}|reponses">Réponses ${AU(k)}</button><button data-o="${k}|calendrier">Calendrier</button><button data-o="${k}|acces">Accès des utilisateurs</button><button data-o="${k}|donnees">Import et synchronisation</button></div></article>`}`}).join('')}</div>
  <div class="ft"><button id="h_c">Changer le code administrateur</button><button id="h_r">Supprimer cet accès</button></div><p id="msg" role="status"></p></div>`;
- Object.keys(SP).forEach((k,i)=>{const s=stats(k);document.querySelectorAll('.rp')[i].textContent=[s.rep&&'Représentant local : '+s.rep,s.lab&&s.lab+(s.lab>1?' laboratoires représentés':' laboratoire représenté')].filter(Boolean).join(', ')});
+ Object.keys(SP).forEach((k,i)=>{const s=stats(k);document.querySelectorAll('.rp')[i].textContent=[s.rep&&s.rep!==SP[k].n&&'Représentant local : '+s.rep,s.lab&&s.lab+(s.lab>1?' laboratoires représentés':' laboratoire représenté')].filter(Boolean).join(', ')});
  $('#nt').textContent=typeof note==='string'&&note||et(Object.keys(SP).map(k=>SP[k].n))+' restent des registres séparés.';
  for(const b of document.querySelectorAll('[data-o]'))b.onclick=()=>{const[k,h]=b.dataset.o.split('|');show(k);const w=F[k].contentWindow;if(w){if(w.location.hash==='#'+(h||'dashboard'))w.history.replaceState(null,'',w.location.pathname);w.location.hash=h||'dashboard'}};
  for(const b of document.querySelectorAll('[data-rl]'))b.onclick=()=>relier(b.dataset.rl);$('#h_c').onclick=setup;let sure=0;$('#h_r').onclick=()=>{if(!sure++){$('#h_r').textContent='Confirmer la suppression de cet accès';return}delete st.admin;delete st.lies;save();adm=false;lock()}}
@@ -212,7 +215,7 @@ $('#mg').onclick=manage;
 ico();const boot=()=>st.admin||AD?ask():debut();AD&&!st.admin?setup():boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v25').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v26').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
