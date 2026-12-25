@@ -20,8 +20,6 @@ Normales|Normal
 tout est lu|all read
 Non lue|Unread
 Non lues|Unread
-En cours|In progress
-Historique|History
 Résolue|Resolved
 Filtrer les notifications|Filter notifications
 Rechercher une notification|Search notifications
@@ -48,8 +46,6 @@ Relancée le # à #|Raised again on # at #
 Résolue le # à #|Resolved on # at #
 # à #|# at #
 Concerne :|Concerns:
-Ouvrir|Open
-Voir|View
 Afficher la suite (#)|Show more (#)
 Aucune alerte non lue.|No unread alerts.
 Aucune notification pour ce filtre.|No notifications for this filter.
@@ -106,7 +102,6 @@ Transmises à tous les comptes concernés|Delivered to all accounts concerned
 Lues par tous|Read by everyone
 Échecs enregistrés|Failures recorded
 Retour aux notifications|Back to notifications
-Actualiser|Refresh
 Suivi par alerte|Tracking by alert
 Une alerte est transmise quand l'appareil du compte l'a reçue. Un compte qui n'a pas encore ouvert l'application reste « en attente ».|An alert is delivered when the account's device has received it. An account that has not opened the application yet stays “pending”.
 Générée|Generated
@@ -122,9 +117,7 @@ Complétée|Extended
 Événement|Event
 Type d'événement|Event type
 Tous les événements|All events
-Date et heure|Date and time
 Alerte|Alert
-Utilisateur|User
 Appareil|Device
 Priorité|Priority
 Aucune alerte en cours.|No active alerts.
@@ -132,6 +125,42 @@ Aucun événement.|No events.
 # autre dans l'export Excel.|# more in the Excel export.
 # autres dans l'export Excel.|# more in the Excel export.
 Journal inaccessible : {a}|Log unavailable: {a}
+# laboratoires|# laboratories
+# laboratoire|# laboratory
+Exporter en PDF|Export to PDF
+Dossier complet en PDF|Full dossier as PDF
+Dossiers complets en PDF|Full dossiers as PDF
+Liste en PDF|List as PDF
+Rapport de synthèse en PDF|Summary report as PDF
+Rapport de synthèse|Summary report
+Préparation du PDF…|Preparing the PDF…
+PDF créé|PDF created
+PDF impossible : {a}|PDF could not be created: {a}
+Aucun produit à exporter|No product to export
+Dossiers des produits|Product dossiers
+Liste des produits|Product list
+Calendrier des échéances|Calendar of deadlines
+Établi le|Issued on
+Précision|Details
+Part|Share
+Expiration|Expiry
+Valeurs calculées|Calculated values
+Prochaine échéance|Next deadline
+Produits et prochaines échéances|Products and next deadlines
+AMM obtenues|MAs granted
+Numéro d'AMM|MA number
+Alertes à traiter : #|Alerts to act on: #
+Aucune alerte en rouge ou en orange.|No red or orange alerts.
+Documents du dossier : {a} conformes|Dossier documents: {a} compliant
+N° du certificat BPF|GMP certificate no.
+Expiration du certificat BPF|GMP certificate expiry
+Statut du certificat BPF|GMP certificate status
+Produit non identifié|Unidentified product
+Le signe « ? » remplace un caractère non latin, visible dans l'application.|The “?” sign replaces a non-Latin character, which is visible in the app.
+Les # événements les plus récents sont imprimés. L'export Excel les contient tous.|The # most recent events are printed. The Excel export contains them all.
+À fournir|To provide
+Parcours du dossier|Dossier workflow
+Dénomination commune internationale|International non-proprietary name
 Tableau de bord|Dashboard
 Tableau|Dashboard
 de bord|
@@ -224,6 +253,7 @@ L'application sera verrouillée et votre code d'accès vous sera demandé pour r
 Utilisateur non nommé|Unnamed user
 Utilisateur de cet appareil (non synchronisé)|User of this device (not synchronised)
 Utilisateur de cet appareil|User of this device
+Utilisateur|User
 Administrateur|Administrator
 Consultation|Read-only
 consultation|read-only
@@ -251,6 +281,8 @@ Annuler|Cancel
 Fermer|Close
 Retour|Back
 Créer|Create
+Voir|View
+Ouvrir|Open
 Ajouter|Add
 Modifier|Edit
 Supprimer|Delete
@@ -258,6 +290,7 @@ Dupliquer|Duplicate
 Mettre à jour|Update
 Renseigner|Fill in
 Saisir|Enter
+Actualiser|Refresh
 Choisir…|Choose…
 Rechercher…|Search…
 Total|Total
@@ -824,6 +857,7 @@ Ordre de saisie|Order of data entry
 ① Paramètres (devise, taux, seuils, listes, catalogue CTD, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist CTD », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, CTD catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the CTD checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 Règles à ne jamais confondre|Rules never to confuse
 Réception documentaire ≠ conformité documentaire · Validation interne ≠ acceptation réglementaire · Dépôt ≠ recevabilité ≠ approbation. Les délais des paramètres sont internes et non officiels tant que la réglementation applicable (ABREMA) n'a pas été vérifiée.|Document receipt ≠ document compliance · Internal validation ≠ regulatory acceptance · Submission ≠ admissibility ≠ approval. The deadlines in the settings are internal and not official until the applicable regulations (ABREMA) have been verified.
+Historique|History
 Ne supprimez pas un échange, un paiement ou une décision : ajoutez une nouvelle ligne (ex. remboursement = montant payé négatif, nature « Remboursement »). Chaque création, modification et suppression est tracée dans le Journal avec le nom d'utilisateur défini dans les paramètres.|Do not delete an exchange, payment or decision: add a new row (e.g. refund = negative amount paid, type "Refund"). Every creation, change and deletion is recorded in the Log with the user name defined in the settings.
 Les lignes partageant le même dossier et la même référence de facture forment une facture : le statut (payé, partiel, en retard) se calcule sur l'ensemble. Les montants sont consolidés dans la devise de référence avec les taux des paramètres.|Rows sharing the same dossier and invoice reference form one invoice: the status (paid, partial, overdue) is calculated on the whole. Amounts are consolidated in the reference currency using the rates in the settings.
 « Import / export » permet d'exporter tout le registre en Excel et de réimporter le classeur d'origine (mêmes noms de feuilles, données à partir de la ligne #).|"Import / export" lets you export the whole register to Excel and re-import the original workbook (same sheet names, data from row #).
@@ -960,6 +994,7 @@ Sans échéance|No expiry
 Expire bientôt|Expiring soon
 Statut de traitement|Processing status
 Clos|Closed
+En cours|In progress
 Ouvert|Open
 Type d'interaction|Interaction type
 Date de transmission|Date sent
@@ -997,6 +1032,7 @@ Action|Action
 Modification|Change
 Création|Creation
 Suppression|Deletion
+Date et heure|Date and time
 Feuille|Sheet
 Enregistrement concerné|Record concerned
 Relie ce téléphone au Google Sheets « AMM DKT – Base de synchronisation » : chaque saisie y est envoyée, et les données des autres téléphones sont récupérées à l'ouverture.|Links this phone to the "AMM DKT – Base de synchronisation" Google Sheets: every entry is sent there, and data from other phones is retrieved when the application opens.

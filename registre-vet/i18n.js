@@ -1741,6 +1741,42 @@ Aucun événement.|No events.
 # autre dans l'export Excel.|# more in the Excel export.
 # autres dans l'export Excel.|# more in the Excel export.
 Journal inaccessible : {a}|Log unavailable: {a}
+# laboratoires|# laboratories
+# laboratoire|# laboratory
+Exporter en PDF|Export to PDF
+Dossier complet en PDF|Full dossier as PDF
+Dossiers complets en PDF|Full dossiers as PDF
+Liste en PDF|List as PDF
+Rapport de synthèse en PDF|Summary report as PDF
+Rapport de synthèse|Summary report
+Préparation du PDF…|Preparing the PDF…
+PDF créé|PDF created
+PDF impossible : {a}|PDF could not be created: {a}
+Aucun produit à exporter|No product to export
+Dossiers des produits|Product dossiers
+Liste des produits|Product list
+Calendrier des échéances|Calendar of deadlines
+Établi le|Issued on
+Précision|Details
+Part|Share
+Expiration|Expiry
+Valeurs calculées|Calculated values
+Prochaine échéance|Next deadline
+Produits et prochaines échéances|Products and next deadlines
+AMM obtenues|MAs granted
+Numéro d'AMM|MA number
+Alertes à traiter : #|Alerts to act on: #
+Aucune alerte en rouge ou en orange.|No red or orange alerts.
+Documents du dossier : {a} conformes|Dossier documents: {a} compliant
+N° du certificat BPF|GMP certificate no.
+Expiration du certificat BPF|GMP certificate expiry
+Statut du certificat BPF|GMP certificate status
+Produit non identifié|Unidentified product
+Le signe « ? » remplace un caractère non latin, visible dans l'application.|The “?” sign replaces a non-Latin character, which is visible in the app.
+Les # événements les plus récents sont imprimés. L'export Excel les contient tous.|The # most recent events are printed. The Excel export contains them all.
+À fournir|To provide
+Parcours du dossier|Dossier workflow
+Dénomination commune internationale|International non-proprietary name
 ① Paramètres (devise, taux, seuils, listes, catalogue CTD, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist documentaire », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, document catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the document checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 Générer la checklist documentaire (# documents)|Generate the document checklist (# documents)
 Créer la checklist documentaire (# documents, statut « Non reçu ») pour # dossier(s) qui n'en ont pas ? Vous cocherez ensuite les documents reçus et conformes dans chaque dossier.|Create the document checklist (# documents, status "Not received") for # dossier(s) without one? You will then tick the documents received and compliant in each dossier.

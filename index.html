@@ -221,7 +221,7 @@ $('#mg').onclick=manage;
 ico();const boot=()=>st.admin||AD?ask():debut();AD&&!st.admin?setup():boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v28').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v29').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>
