@@ -23,7 +23,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:5px 10px 0}
 #ib{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;border:0;background:none;color:#ffd27a;font-weight:700;padding:0 2px 0 8px}#ib img,.b img{width:30px;height:30px;border-radius:8px;flex:none;box-shadow:0 0 0 1.5px #ffffff8c}.b:has(img){display:flex;align-items:center;justify-content:center;gap:10px}
 dialog{border:0;border-radius:16px;padding:24px;width:min(420px,calc(100vw - 32px));background:#fff;color:#1d2433}dialog::backdrop{background:#0b0f18cc}dialog .hd{display:flex;gap:14px;align-items:center}dialog .hd img{width:72px;height:72px;border-radius:17px}dialog h2{margin:0;font-size:24px;line-height:1.1}dialog ol{padding-left:22px;margin:16px 0}dialog li{margin:8px 0}dialog .b{color:#1d2433}dialog .b.p{color:#2a1c00}
-#who{flex:1 1 calc(100% - 172px);display:flex;align-items:center;gap:8px;min-height:32px;font-size:15.5px;color:#d5dceb;overflow:hidden;white-space:nowrap}#who b{flex:none;border-radius:7px;padding:1px 9px;background:#56627b;color:#fff}#who.admin b{background:#ffd27a;color:#2a1c00}#who.ro b{background:#ff9a70;color:#2a0d00}#who.lock b{background:#3a465e}#who span{white-space:normal;line-height:1.15;padding:3px 0}
+#who{flex:1 1 calc(100% - 172px);display:flex;align-items:center;gap:8px;min-height:32px;font-size:15.5px;color:#d5dceb;overflow:hidden;white-space:nowrap}#who b{flex:none;border-radius:7px;padding:1px 9px;background:#56627b;color:#fff}#who.admin b{background:#ffd27a;color:#2a1c00}#who.ro b{background:#ff9a70;color:#2a0d00}#who.ed b{background:#b9e58a;color:#14270a}#who.lock b{background:#3a465e}#who span{white-space:normal;line-height:1.15;padding:3px 0}
 #sw{display:flex;gap:4px;flex:1 1 calc(100% - 112px)}
 #sw button{flex:0 1 auto;padding:0 clamp(8px,2.4vw,26px);white-space:nowrap;min-height:44px;border:0;border-radius:9px;background:#2c364a;color:#d5dceb;font-weight:700}
 #sw .dkt.on{background:#8fd3ff;color:#0a2540}#sw .cosmos.on{background:#7fe3cf;color:#0b3b3c}#sw .vet.on{background:#e7b8f0;color:#3b1f3f}
@@ -129,7 +129,7 @@ async function unlock(k,code,fresh,mode){if(fresh&&F[k]){F[k].remove();delete F[
  g('pinMsg').textContent='';g('pin1').value=code;g('pinF').requestSubmit();
  const r=await until(()=>!g('pinOv')?'ok':(t=>t&&!/^(Vérification|Checking)/.test(t)&&t)(g('pinMsg')?.textContent.trim()||''));
  if(r!=='ok'){const n=!localStorage.getItem(SP[k].pin);return Object.assign(new String(r||'pas de réponse'),{n})}
- if(jget(SP[k].sync).role==='lecteur')return 'ce code ne donne que la consultation';
+ {const ro=jget(SP[k].sync).role;if(ro==='lecteur')return 'ce code ne donne que la consultation';if(ro==='gestion')return 'ce code est celui d’un gestionnaire, pas celui de l’administrateur'}
  if(!st.sp.includes(k)){st.sp.push(k);save()}return ''}
 const lock=()=>{adm=false;cur='';for(const k in F){F[k].remove();delete F[k]}ask()};
 async function adminIn(code){const m=$('#msg');m.textContent='Ouverture…';let o;try{o=await unseal(code,st.admin)}catch(e){m.textContent='Code administrateur incorrect.';return}
@@ -159,9 +159,10 @@ function relier(k){$('#bar').hidden=$('#fr').hidden=$('#home').hidden=true;$('#h
   o[k]=c;st.admin=await seal(a,o);st.lies=Object.keys(o);save();adm=true;home('Registre '+SP[k].n+' relié à votre accès administrateur.')}}
 const LIES=()=>st.lies||['dkt','cosmos'];
 /* Statut d'accès de la personne connectée, tel que l'application et son Google Sheets l'ont reconnu */
-function access(k){const s=jget(SP[k].sync),nm=String((s.role==='lecteur'?s.who:(jget(SP[k].data).params||{}).utilisateur)||'').trim(),on=!!(s.url&&s.key);
+function access(k){const s=jget(SP[k].sync),nm=String((s.role==='lecteur'||s.role==='gestion'?s.who:(jget(SP[k].data).params||{}).utilisateur)||'').trim(),on=!!(s.url&&s.key);
  if(!F[k]||doc(k)?.getElementById('pinOv')||!F[k].t)return{c:'lock',r:'Non connecté',d:'code demandé',n:''};
  if(on&&s.role==='lecteur')return{c:'ro',r:s.lab?'Laboratoire':nm?'Consultation':'Lecteur',d:s.lab?'consultation seule':'tous les laboratoires, consultation seule',n:s.lab?(s.labN||nm):nm};
+ if(on&&s.role==='gestion')return{c:'ed',r:'Gestionnaire',d:'peut modifier les dossiers',n:nm};
  if(on)return{c:'admin',r:'Administrateur',d:'peut modifier',n:nm};
  return adm?{c:'admin',r:'Administrateur',d:'cet appareil, non synchronisé',n:nm}:{c:'',r:'Utilisateur de cet appareil',d:'non synchronisé',n:nm}}
 let whoT='';
@@ -221,7 +222,7 @@ $('#mg').onclick=manage;
 ico();const boot=()=>st.admin||AD?ask():debut();AD&&!st.admin?setup():boot();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // l'application DKT nettoie les caches des autres lors de ses mises à jour : on reconstitue celui-ci
- if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v29').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
+ if(navigator.onLine)setTimeout(()=>caches.open('amm-all-in-one-v30').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./i18n.js','./logo-uni.png','./logo-dkt.png','./logo-vet.png'])).catch(()=>{}),9000)}
 }
 </script>
 </body>

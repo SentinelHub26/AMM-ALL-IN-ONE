@@ -1793,6 +1793,53 @@ Expiration de l'AMM|MA expiry
 Date limite|Due date
 Autres questions ouvertes, à lire dans le dossier complet : #|Other open questions, listed in the full dossier: #
 Dernier échange avec l'autorité|Latest exchange with the authority
+Corbeille|Recycle bin
+Gestionnaire|Manager
+Gestionnaire de dossiers|Dossier manager
+peut modifier les dossiers|can edit dossiers
+Réservé à l'administrateur|Administrator only
+Accès en consultation : modification impossible|Read-only access: editing is not possible
+Restaurer|Restore
+Restauration|Restoration
+Vider la corbeille|Empty the recycle bin
+La corbeille est vide.|The recycle bin is empty.
+Supprimée par|Deleted by
+Mettre à la corbeille|Move to recycle bin
+Placé dans la corbeille|Moved to the recycle bin
+La corbeille sera disponible après la mise à jour du script Google.|The recycle bin will be available once the Google script is updated.
+La corbeille fonctionne avec le registre partagé. Connectez d'abord cet appareil.|The recycle bin works with the shared register. Connect this device first.
+Corbeille inaccessible : {a}|Recycle bin unavailable: {a}
+Une fiche supprimée reste ici jusqu'à ce que l'administrateur l'efface. Restaurée, elle reprend sa place et sa référence.|A deleted record stays here until the administrator erases it. Once restored, it returns to its place with its reference.
+Fiche restaurée : {a}|Record restored: {a}
+Restauration impossible : {a}|Could not restore: {a}
+Effacement définitif terminé|Permanently erased
+Effacement définitif|Permanent erasure
+Effacer définitivement cette fiche ({a}) ? Elle ne pourra plus être restaurée.|Permanently erase this record ({a})? It can no longer be restored.
+Effacer définitivement # fiches ? Cette action est irréversible.|Permanently erase # records? This cannot be undone.
+Effacer définitivement # fiche ? Cette action est irréversible.|Permanently erase # record? This cannot be undone.
+Référence déjà prise sur un autre appareil : {a} devient {b}|Reference already used on another device: {a} becomes {b}
+Modification non enregistrée : la fiche {a} a été supprimée entre-temps. Elle se trouve dans la corbeille.|Change not saved: record {a} was deleted in the meantime. It is in the recycle bin.
+# modification(s) refusée(s) : votre accès est en consultation|# change(s) refused: your access is read-only
+Base partagée injoignable : vérifiez Internet puis recommencez|Shared register unreachable: check your connection and try again
+Bienvenue {a} (gestionnaire)|Welcome {a} (manager)
+pour chaque utilisateur, selon ce qu'il doit faire.|for each user, according to their role.
+: consulte tous les laboratoires.|: views all laboratories.
+: voit tous les laboratoires, crée et modifie les fiches, les met à la corbeille et les restaure. Il n'accède ni aux paramètres, ni aux accès, ni aux imports.|: sees all laboratories, creates and edits records, moves them to the recycle bin and restores them. No access to settings, user access or imports.
+: consulte uniquement ses propres produits et dossiers. Le filtre est appliqué par le script Google : les données des autres laboratoires ne lui sont jamais envoyées.|: views only its own products and dossiers. The filter is applied by the Google script: data from other laboratories is never sent to it.
+Droits de cette personne|Rights of this person
+Choisissez les droits de cette personne.|Choose the rights of this person.
+Équipe {a} : tous les laboratoires, consultation|{a} team: all laboratories, read-only
+Gestionnaire de dossiers : tous les laboratoires, avec modification|Dossier manager: all laboratories, with editing
+Rendre gestionnaire|Make manager
+Passer en consultation|Switch to read-only
+Rôle|Role
+Rôle de gestionnaire attribué|Manager role granted
+Accès repassé en consultation|Access switched back to read-only
+Donner à {a} le droit de créer, modifier et mettre à la corbeille les fiches de tous les laboratoires ?|Give {a} the right to create, edit and move to the recycle bin the records of all laboratories?
+Retirer à {a} le droit de modifier ? Son code reste valable en consultation.|Remove the editing right from {a}? The code remains valid for read-only access.
+Pour créer un gestionnaire et utiliser la corbeille, installez d'abord la dernière version du script Google.|To create a manager and use the recycle bin, first install the latest version of the Google script.
+Code d'accès personnel (gestionnaire de dossiers) :|Personal access code (dossier manager):
+La fiche sera placée dans la corbeille : vous pourrez la restaurer. La suppression est notée dans le journal.|The record will be moved to the recycle bin and can be restored. The deletion is recorded in the log.
 ① Paramètres (devise, taux, seuils, listes, catalogue CTD, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist documentaire », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, document catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the document checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 Générer la checklist documentaire (# documents)|Generate the document checklist (# documents)
 Créer la checklist documentaire (# documents, statut « Non reçu ») pour # dossier(s) qui n'en ont pas ? Vous cocherez ensuite les documents reçus et conformes dans chaque dossier.|Create the document checklist (# documents, status "Not received") for # dossier(s) without one? You will then tick the documents received and compliant in each dossier.
