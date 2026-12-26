@@ -1840,10 +1840,117 @@ Retirer à {a} le droit de modifier ? Son code reste valable en consultation.|Re
 Pour créer un gestionnaire et utiliser la corbeille, installez d'abord la dernière version du script Google.|To create a manager and use the recycle bin, first install the latest version of the Google script.
 Code d'accès personnel (gestionnaire de dossiers) :|Personal access code (dossier manager):
 La fiche sera placée dans la corbeille : vous pourrez la restaurer. La suppression est notée dans le journal.|The record will be moved to the recycle bin and can be restored. The deletion is recorded in the log.
+Fichier joint|File attached
+Fichiers joints|Attached files
+Joindre un courrier|Attach a letter
+Joindre une réponse|Attach a response
+Joindre un fichier|Attach a file
+Courrier de l’autorité|Letter from the authority
+Réponse du demandeur|Applicant's response
+Pièce du dossier|Dossier document
+Autre document|Other document
+# Mo|# MB
+# Ko|# KB
+Fichiers (PDF, image, Word ou Excel, # Mo au maximum chacun)|Files (PDF, image, Word or Excel, # MB maximum each)
+Votre représentant sera averti et vérifiera le document.|Your representative will be notified and will check the document.
+Type de document|Document type
+Document interne, non montré au laboratoire|Internal document, not shown to the laboratory
+Envoyer|Send
+Réessayer|Try again
+Choisissez au moins un fichier.|Choose at least one file.
+Pas de connexion Internet : réessayez plus tard.|No Internet connection: try again later.
+Envoi # / #…|Sending # / #…
+# fichiers joints|# files attached
+Ouverture du fichier…|Opening the file…
+Marquer comme vérifié|Mark as checked
+Fichier vérifié|File checked
+Fichier retiré|File removed
+Retirer ce fichier ? Il restera dans la corbeille.|Remove this file? It will stay in the recycle bin.
+Retirer ce fichier ?|Remove this file?
+Le fichier est prêt.|The file is ready.
+Fichiers retirés|Removed files
+Retiré par|Removed by
+Fichier restauré|File restored
+Effacer définitivement ce fichier ? Il part dans la corbeille de Google Drive, où il reste # jours.|Permanently delete this file? It goes to the Google Drive bin, where it stays for # days.
+Autoriser les laboratoires à déposer leurs réponses et leurs pièces, pour leurs propres produits|Allow laboratories to submit their responses and documents, for their own products only
+Vous recevez une alerte à chaque dépôt et vous vérifiez le document. Le statut de la question ne change pas tout seul.|You receive an alert for each submission and check the document. The status of the question does not change by itself.
+Calcul de l’espace utilisé…|Calculating used storage…
+Espace utilisé indisponible.|Used storage unavailable.
+Les fichiers joints seront disponibles après la mise à jour du script Google.|Attached files will be available once the Google script is updated.
+Fichiers de ce registre :|Files in this register:
+Espace Google utilisé :|Google storage used:
+# Go|# GB
+Espace presque plein : à # %, Gmail cesse aussi de recevoir des messages. Libérez de la place ou augmentez l’espace Google.|Storage almost full: at # %, Gmail also stops receiving messages. Free up space or increase your Google storage.
+Les copies de nuit gardent la liste des fichiers, pas les fichiers eux-mêmes.|Nightly backups keep the list of files, not the files themselves.
+Réponse déposée, à vérifier|Response submitted, to be checked
+Courrier de l’autorité joint|Letter from the authority attached
+Complétude|Completeness
+Complétude des dossiers|Dossier completeness
+Complétude du dossier|Dossier completeness
+Prêt à déposer|Ready to submit
+Dossier complet|Complete dossier
+# pièce à fournir ou à corriger|# document to provide or correct
+# pièces à fournir ou à corriger|# documents to provide or correct
+# pièce à vérifier|# document to check
+# pièces à vérifier|# documents to check
+# pièce à renseigner|# document to record
+# pièces à renseigner|# documents to record
+Suivi des pièces non commencé|Document tracking not started
+Pièces complètes|Documents complete
+Pièces à confirmer|Documents to confirm
+# pièces requises conformes|# required documents compliant
+Conformes|Compliant
+Conformes #|Compliant #
+À vérifier|To be checked
+À vérifier #|To be checked #
+À corriger|To be corrected
+À corriger #|To be corrected #
+Manquantes|Missing
+Manquantes #|Missing #
+Non renseignées|Not recorded
+Non renseignées #|Not recorded #
+Manquante|Missing
+Reçue, à vérifier|Received, to be checked
+Copier la liste des pièces à fournir|Copy the list of documents to provide
+Pièces à fournir|Documents to provide
+Créer les lignes manquantes|Create the missing rows
+Contrôles automatiques de la fiche : #|Automatic record checks: #
+Autres données à compléter|Other data to complete
+Compléter|Complete
+DCI, dosage et forme pharmaceutique renseignés|INN, strength and dosage form recorded
+Code ATC renseigné|ATC code recorded
+Composition qualitative et quantitative renseignée|Qualitative and quantitative composition recorded
+Durée et conditions de conservation renseignées|Shelf life and storage conditions recorded
+Excipients à effet notoire vérifiés|Excipients with known effect checked
+Fabricant du produit fini renseigné|Finished product manufacturer recorded
+Certificat BPF du fabricant en cours de validité|Manufacturer's GMP certificate currently valid
+AMM du pays d’origine enregistrée et en cours de validité|Country-of-origin MA recorded and currently valid
+Mandat du représentant local en cours de validité|Local representative's mandate currently valid
+Toutes|All
+Réclamées|Requested
+Réclamée par l’ABREVPA|Requested by ABREVPA
+Aucune pièce dans cette liste.|No documents in this list.
+Points à contrôler|Points to check
+Source|Source
+Source :|Source:
+À confirmer selon le produit|To be confirmed for this product
+Pièces requises|Required documents
+Pièce|Document
+Requise|Required
+État|Status
+Tous|All
+Aucun dossier dans cette liste.|No dossiers in this list.
+Pièces les plus réclamées par l’ABREVPA|Documents most often requested by ABREVPA
+D’après les questions enregistrées dans ce registre. À vérifier en priorité avant tout nouveau dépôt.|Based on the questions recorded in this register. Check these first before any new submission.
+Générer la checklist CTD|Generate the CTD checklist
+Pièces adaptées à chaque produit|Documents adapted to each product
+Création de # lignes…|Creating # rows…
+Déposé le # à #|Submitted on # at #
 ① Paramètres (devise, taux, seuils, listes, catalogue CTD, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist documentaire », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, document catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the document checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 Générer la checklist documentaire (# documents)|Generate the document checklist (# documents)
 Créer la checklist documentaire (# documents, statut « Non reçu ») pour # dossier(s) qui n'en ont pas ? Vous cocherez ensuite les documents reçus et conformes dans chaque dossier.|Create the document checklist (# documents, status "Not received") for # dossier(s) without one? You will then tick the documents received and compliant in each dossier.
 Créer la checklist documentaire (# documents, statut « Non reçu ») pour {a} ?|Create the document checklist (# documents, status "Not received") for {a}?
+Générer la checklist documentaire|Generate the document checklist
 Checklist documentaire à créer : {a}|document checklist to create: {a}
 ① Paramètres (devise, taux, seuils, listes, catalogue des documents, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist CTD », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, document catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the document checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
 ① Paramètres (devise, taux, seuils, listes, catalogue des documents, responsables) · ② Pays, demandeurs, laboratoires, fabricants · ③ Produits et liens produit ↔ fabricant · ④ Mandats · ⑤ Dossier dans le Registre AMM · ⑥ Depuis la fiche du dossier : « Créer les # étapes » et « Générer la checklist documentaire », puis ajouter échanges, questions, paiements, engagements · ⑦ Décision officielle dans Décisions / AMM.|① Settings (currency, rates, thresholds, lists, document catalogue, people in charge) · ② Countries, applicants, laboratories, manufacturers · ③ Products and product ↔ manufacturer links · ④ Mandates · ⑤ Dossier in the MA register · ⑥ From the dossier record: "Create the # steps" and "Generate the document checklist", then add exchanges, questions, payments, commitments · ⑦ Official decision in Decisions / MA.
@@ -1958,7 +2065,41 @@ Produits immunologiques : innocuité|Immunological products: safety
 Tolérance chez l'espèce cible|Target animal tolerance
 Essais cliniques terrain|Field clinical trials
 Bioéquivalence|Bioequivalence
-Produits immunologiques : efficacité|Immunological products: efficacy`;
+Produits immunologiques : efficacité|Immunological products: efficacy
+Certificat de bonnes pratiques de fabrication vétérinaires|Veterinary good manufacturing practice certificate
+Choix de la formulation et du conditionnement|Choice of formulation and packaging
+Descriptions des méthodes et rapports de validation|Method descriptions and validation reports
+Dossiers de site / DMF|Site master files / DMF
+Début et durée de l'immunité, essais de terrain|Onset and duration of immunity, field trials
+Formulaire de demande de l'autorité (ABREVPA)|Application form of the authority (ABREVPA)
+Innocuité chez l'espèce cible, réversion de virulence, dissémination|Safety in the target species, reversion to virulence, spread
+Licence du site de fabrication de médicaments vétérinaires|Licence of the veterinary medicines manufacturing site
+Matières d'origine animale ou biologique|Materials of animal or biological origin
+Matériaux d'emballage, compatibilité contenant/contenu|Packaging materials, container/content compatibility
+Mentions « usage vétérinaire », espèces cibles, temps d'attente, n° de lot, péremption|“For veterinary use” statement, target species, withdrawal periods, batch number, expiry date
+Méthode validée pour les résidus|Validated method for residues
+Notice destinée au vétérinaire / à l'utilisateur (éleveur, propriétaire)|Leaflet for the veterinarian / user (farmer, owner)
+Origine des souches, lots de semence, substrats, contrôles de lot|Origin of strains, seed lots, substrates, batch controls
+Par espèce et par denrée (viande, lait, œufs, miel)|By species and foodstuff (meat, milk, eggs, honey)
+Personne responsable, notification des effets indésirables, rapports périodiques|Person in charge, adverse event reporting, periodic reports
+Pharmacodynamie et pharmacocinétique|Pharmacodynamics and pharmacokinetics
+Pharmacodynamie, détermination et confirmation de la dose|Pharmacodynamics, dose determination and confirmation
+Pour contrôle qualité par l'autorité, si demandés|For quality control by the authority, if requested
+Pour un générique|For a generic
+Pour une procédure de reconnaissance (produit enregistré dans la Communauté d'Afrique de l'Est)|For a recognition procedure (product registered in the East African Community)
+Procédé et contrôles en cours de fabrication|Process and in-process controls
+Produits antimicrobiens : risque de sélection de résistances|Antimicrobial products: risk of selecting resistance
+Qualité, sécurité et résidus, efficacité|Quality, safety and residues, efficacy
+Risques pour la personne qui administre le produit|Risks to the person administering the product
+Réalisés selon les bonnes pratiques cliniques vétérinaires|Conducted under veterinary good clinical practice
+Spécifications des substances actives et des excipients|Specifications of active substances and excipients
+Spécifications à la libération et en fin de durée de vie|Release and end-of-shelf-life specifications
+Spécifications, DMF / CEP le cas échéant|Specifications, DMF / CEP where applicable
+Espèces cibles, indications et posologie par espèce, contre-indications, temps d'attente, précautions pour l'utilisateur|Target species, indications and dosage by species, contraindications, withdrawal periods, user precautions
+Toxicité aiguë et à doses répétées, reproduction, génotoxicité|Acute and repeat-dose toxicity, reproduction, genotoxicity
+Zone climatique applicable ; stabilité après ouverture, reconstitution ou incorporation dans l'aliment / l'eau|Applicable climatic zone; stability after opening, reconstitution or mixing in feed / water
+Écotoxicité, devenir dans l'environnement|Ecotoxicity, environmental fate
+Études de tolérance chez chaque espèce cible|Tolerance studies in each target species`;
 let L='fr';try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')localStorage.setItem(KEY,q);L=localStorage.getItem(KEY)==='en'?'en':'fr'}catch(e){}
 const N='(\\d[\\d/.,: \\u00a0\\u202f]*\\d|\\d)',DD=new Map(),norm=s=>s.replace(/[\s\u00a0\u202f]+/g,' ').replace(/’/g,"'").trim(),D=new Map(),P=[];
 for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i<0)continue;const f=norm(l.slice(0,i)),e=l.slice(i+1).replace(/'/g,'’');
